@@ -1,0 +1,331 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum ContentKind {
+  NEWS
+  ARTICLE
+  SOCIAL
+  INITIATIVE
+  EVENT
+  GALLERY
+  PAGE
+}
+enum EditorialState {
+  DRAFT
+  NEEDS_VERIFICATION
+  IN_REVIEW
+  APPROVED
+  PUBLISHED
+  ARCHIVED
+}
+model Role {
+  name String @id
+  users User[]
+  permissions RolePermission[]
+}
+model Permission {
+  name String @id
+  roles RolePermission[]
+}
+model RolePermission {
+  roleName String
+  permissionName String
+  role Role @relation(fields: [roleName], references: [name], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionName], references: [name], onDelete: Cascade)
+  @@id([roleName, permissionName])
+}
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  name String
+  passwordHash String
+  roleName String
+  role Role @relation(fields: [roleName], references: [name])
+  disabled Boolean @default(false)
+  sessions Session[]
+  resets PasswordReset[]
+  entries ContentEntry[]
+  revisions ContentRevision[]
+  auditLogs AuditLog[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Session {
+  id String @id
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([expiresAt])
+}
+model PasswordReset {
+  id String @id
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+model ContentEntry {
+  id String @id @default(cuid())
+  kind ContentKind
+  authorId String
+  author User @relation(fields: [authorId], references: [id])
+  translations ContentTranslation[]
+  categoryId String?
+  category Category? @relation(fields: [categoryId], references: [id])
+  tags ContentTag[]
+  coverId String?
+  cover Media? @relation("Cover", fields: [coverId], references: [id], onDelete: SetNull)
+  article Article?
+  initiative Initiative?
+  event Event?
+  page Page?
+  gallery Gallery?
+  revisions ContentRevision[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+  @@index([kind, deletedAt, updatedAt])
+}
+// All publishing logic lives in the shared translation pipeline. Domain models
+// supply type-specific details without duplicating permission or review logic.
+model ContentTranslation {
+  id String @id @default(cuid())
+  entryId String
+  entry ContentEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  locale String
+  slug String
+  title String
+  summary String @default("")
+  body String @default("")
+  state EditorialState @default(DRAFT)
+  version Int @default(1)
+  references String @default("")
+  factsChecked Boolean @default(false)
+  rightsChecked Boolean @default(false)
+  languageChecked Boolean @default(false)
+  approvedBy String?
+  approvedAt DateTime?
+  publishedSnapshot String?
+  publishedSlug String?
+  publishedAt DateTime?
+  seoTitle String @default("")
+  seoDescription String @default("")
+  revisions ContentRevision[]
+  schedule PublicationSchedule?
+  articleTranslation ArticleTranslation?
+  initiativeTranslation InitiativeTranslation?
+  eventTranslation EventTranslation?
+  pageTranslation PageTranslation?
+  updatedAt DateTime @updatedAt
+  @@unique([entryId, locale])
+  @@unique([locale, slug])
+  @@unique([locale, publishedSlug])
+  @@index([state, publishedAt])
+}
+model Article {
+  id String @id @default(cuid())
+  entryId String @unique
+  entry ContentEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  sourceType String @default("OFFICIAL")
+  sourceUrl String @default("")
+  translations ArticleTranslation[]
+}
+model ArticleTranslation {
+  id String @id @default(cuid())
+  articleId String
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  translationId String @unique
+  translation ContentTranslation @relation(fields: [translationId], references: [id], onDelete: Cascade)
+}
+model Category {
+  id String @id @default(cuid())
+  slug String @unique
+  nameNe String
+  nameEn String
+  entries ContentEntry[]
+}
+model Tag {
+  id String @id @default(cuid())
+  name String @unique
+  entries ContentTag[]
+}
+model ContentTag {
+  entryId String
+  tagId String
+  entry ContentEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  tag Tag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  @@id([entryId, tagId])
+}
+model Initiative {
+  id String @id @default(cuid())
+  entryId String @unique
+  entry ContentEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  status String @default("PROPOSED")
+  location String @default("")
+  startDate DateTime?
+  completionDate DateTime?
+  relatedEntryIds String[] @default([])
+  translations InitiativeTranslation[]
+}
+model InitiativeTranslation {
+  id String @id @default(cuid())
+  initiativeId String
+  initiative Initiative @relation(fields: [initiativeId], references: [id], onDelete: Cascade)
+  translationId String @unique
+  translation ContentTranslation @relation(fields: [translationId], references: [id], onDelete: Cascade)
+}
+model Event {
+  id String @id @default(cuid())
+  entryId String @unique
+  entry ContentEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  startsAt DateTime?
+  endsAt DateTime?
+  location String @default("")
+  status String @default("CONFIRMED")
+  galleryEntryId String?
+  translations EventTranslation[]
+}
+model EventTranslation {
+  id String @id @default(cuid())
+  eventId String
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  translationId String @unique
+  translation ContentTranslation @relation(fields: [translationId], references: [id], onDelete: Cascade)
+}
+model Page {
+  id String @id @default(cuid())
+  entryId String @unique
+  entry ContentEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  key String @unique
+  translations PageTranslation[]
+  timeline TimelineEntry[]
+}
+model PageTranslation {
+  id String @id @default(cuid())
+  pageId String
+  page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  translationId String @unique
+  translation ContentTranslation @relation(fields: [translationId], references: [id], onDelete: Cascade)
+}
+model TimelineEntry {
+  id String @id @default(cuid())
+  pageId String
+  page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  year String
+  titleNe String
+  titleEn String @default("")
+  descriptionNe String @default("")
+  descriptionEn String @default("")
+  position Int @default(0)
+  verified Boolean @default(false)
+  @@index([pageId, position])
+}
+model Media {
+  id String @id @default(cuid())
+  key String @unique
+  filename String
+  mime String
+  size Int
+  width Int
+  height Int
+  altNe String @default("")
+  altEn String @default("")
+  captionNe String @default("")
+  captionEn String @default("")
+  credit String @default("")
+  approvedPublic Boolean @default(false)
+  covers ContentEntry[] @relation("Cover")
+  galleryItems GalleryItem[]
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+}
+model Gallery {
+  id String @id @default(cuid())
+  entryId String @unique
+  entry ContentEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  date DateTime?
+  location String @default("")
+  videoUrl String @default("")
+  items GalleryItem[]
+}
+model GalleryItem {
+  id String @id @default(cuid())
+  galleryId String
+  gallery Gallery @relation(fields: [galleryId], references: [id], onDelete: Cascade)
+  mediaId String
+  media Media @relation(fields: [mediaId], references: [id])
+  position Int @default(0)
+  @@unique([galleryId, mediaId])
+}
+model ContactInquiry {
+  id String @id @default(cuid())
+  name String
+  email String
+  category String
+  message String
+  status String @default("NEW")
+  notes String @default("")
+  consentAt DateTime @default(now())
+  createdAt DateTime @default(now())
+  @@index([status, createdAt])
+}
+model SiteSettings {
+  id String @id @default("site")
+  draft String
+  published String
+  updatedAt DateTime @updatedAt
+}
+model Navigation {
+  id String @id @default(cuid())
+  path String @unique
+  labelNe String
+  labelEn String
+  position Int @default(0)
+  visible Boolean @default(true)
+}
+model ContentRevision {
+  id String @id @default(cuid())
+  entryId String
+  entry ContentEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  translationId String
+  translation ContentTranslation @relation(fields: [translationId], references: [id], onDelete: Cascade)
+  authorId String
+  author User @relation(fields: [authorId], references: [id])
+  snapshot String
+  note String @default("")
+  version Int
+  createdAt DateTime @default(now())
+  @@index([translationId, createdAt])
+}
+model AuditLog {
+  id String @id @default(cuid())
+  userId String?
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action String
+  target String
+  detail String @default("")
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+}
+model PublicationSchedule {
+  id String @id @default(cuid())
+  translationId String @unique
+  translation ContentTranslation @relation(fields: [translationId], references: [id], onDelete: Cascade)
+  scheduledFor DateTime
+  approvedVersion Int
+  authorId String
+  completedAt DateTime?
+  error String?
+  @@index([completedAt, scheduledFor])
+}
+model RateLimit {
+  key String @id
+  count Int @default(1)
+  expiresAt DateTime
+  @@index([expiresAt])
+}

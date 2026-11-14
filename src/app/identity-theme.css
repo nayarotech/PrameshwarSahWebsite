@@ -1,0 +1,15 @@
+/* Shared identity for the public website, administration and sign-in screens. */
+.public-site,
+.cms-theme {
+  --brand: #0095da;
+  --accent: color-mix(in srgb, var(--brand) 66%, #00374f);
+  --sans: 'Poppins', 'Noto Sans Devanagari Variable', sans-serif;
+  --paper: #ffffff;
+  --stone: #f3fbff;
+  --ink: #27292c;
+  --muted: #5c6268;
+  --line: #e6edf1;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}

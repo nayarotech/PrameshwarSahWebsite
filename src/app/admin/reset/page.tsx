@@ -1,0 +1,12 @@
+import { Suspense } from 'react';
+import { LoginPage } from '@/components/login-page';
+import { LoginForm } from '@/components/login-form';
+export default function Reset() {
+  return (
+    <LoginPage>
+      <Suspense>
+        <LoginForm mode="reset" />
+      </Suspense>
+    </LoginPage>
+  );
+}
