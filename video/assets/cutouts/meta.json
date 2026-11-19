@@ -1,0 +1,47 @@
+{
+ "image1.jpeg": {
+  "file": "image1.png",
+  "w": 898,
+  "h": 1409,
+  "left": 155,
+  "top": 191,
+  "srcW": 1200,
+  "srcH": 1600
+ },
+ "image2.jpeg": {
+  "file": "image2.png",
+  "w": 721,
+  "h": 1512,
+  "left": 205,
+  "top": 88,
+  "srcW": 1200,
+  "srcH": 1600
+ },
+ "image3.jpeg": {
+  "file": "image3.png",
+  "w": 748,
+  "h": 1511,
+  "left": 181,
+  "top": 89,
+  "srcW": 1200,
+  "srcH": 1600
+ },
+ "image4.jpeg": {
+  "file": "image4.png",
+  "w": 722,
+  "h": 1375,
+  "left": 226,
+  "top": 225,
+  "srcW": 1200,
+  "srcH": 1600
+ },
+ "image5.jpeg": {
+  "file": "image5.png",
+  "w": 704,
+  "h": 1450,
+  "left": 183,
+  "top": 150,
+  "srcW": 1200,
+  "srcH": 1600
+ }
+}

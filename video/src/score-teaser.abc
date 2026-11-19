@@ -1,0 +1,26 @@
+X:1
+T:Prameshwar Prasad Sah · teaser score
+M:4/4
+L:1/8
+Q:1/4=72
+K:D
+V:PAD inst=warmpad gain=0.32
+!mark:open! !pp! [D^FA]8 | [B,D^F]8 | [B,DG]8 | [^CEA]8 | !mark:business! [D^FA]8 | [B,DG]8 | [^CEA]8 | !mark:social! [B,D^F]8 | [B,DG]8 | [D^FA]8 | [^CEA]8 | !mark:development! [B,DG]8 | [^CEA]8 | !mark:political! [B,D^F]8 | [^CEA]8 | !mark:closing! [D^FA]8 | [B,DG]8 | [D^FA]8 |
+V:RH inst=piano role=melody gain=0.9
+!mp! z2 d e ^f2 a2 | b4 a2 ^f2 | g4 e4 | ^f4 e4 | !mf! a3 ^f a2 d'2 | b4 g4 | ^f2 e2 ^c2 e2 | !p! z8 | z8 | z2 d' e' ^f'4 | z4 a4 | !mp! d2 g2 b4 | ^c'2 e'2 a4 | z8 | z8 | !f! d'2 e'2 ^f'2 a'2 | a'4 g'2 e'2 | ^f'8 |
+V:LH inst=piano gain=0.55
+D, A, D ^F A ^F D A, | B,, ^F, B, D ^F D B, ^F, | G,, D, G, B, D B, G, D, | A,, E, A, ^C E ^C A, E, | D, A, D ^F A ^F D A, | G,, D, G, B, D B, G, D, | A,, E, A, ^C E ^C A, E, | [B,,^F,]8 | [G,,D,]8 | [D,A,]8 | [A,,E,]8 | G,, D, G, B, D B, G, D, | A,, E, A, ^C E ^C A, E, | B,,2 [B,D^F]2 ^F,2 [B,D^F]2 | A,,2 [^CEA]2 E,2 [^CEA]2 | D, A, D ^F A ^F D A, | D, G, B, D G D B, G, | D, A, D ^F A ^F D A, |
+V:STR inst=strings gain=0.5
+!p! [D,^F,A,]8 | [B,,D,^F,]8 | [B,,D,G,]8 | [^C,E,A,]8 | !mp! [D,^F,A,]8 | [B,,D,G,]8 | [^C,E,A,]8 | !p! [B,,D,^F,]8 | [B,,D,G,]8 | [D,^F,A,]8 | [^C,E,A,]8 | !mp! [B,,D,G,]8 | [^C,E,A,]8 | !mp! !crescendo(! [B,,D,^F,]8 | !crescendo)! [^C,E,A,]8 | !f! [D,^F,A,]8 | [B,,D,G,]8 | [D,^F,A,]8 |
+V:BAS inst=basses gain=0.55
+D,,8 | B,,8 | G,,8 | A,,8 | D,,8 | G,,8 | A,,8 | B,,8 | G,,8 | D,,8 | A,,8 | G,,8 | A,,8 | B,,8 | A,,8 | D,,8 | D,,8 | D,,8 |
+V:CEL inst=celli role=melody gain=0.8
+z8 | z8 | z8 | z8 | z8 | z8 | z8 | !mp! ^F,4 B,2 D2 | D4 B,4 | A,4 ^F,2 A,2 | E,6 z2 | z8 | z8 | z8 | z8 | z8 | z8 | z8 |
+V:PZ inst=pizz gain=0.35
+z8 | z8 | z8 | z8 | D, A, D A, D, A, D A, | G,, D, G, D, G,, D, G, D, | A,, E, A, E, A,, E, A, E, | z8 | z8 | z8 | z8 | G,, D, G, D, G,, D, G, D, | A,, E, A, E, A,, E, A, E, | z8 | z8 | z8 | z8 | z8 |
+V:HP inst=harp gain=0.4
+D, ^F, A, D ^F A d ^f | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | B,, D, G, B, D G B d | ^C, E, A, ^C E A ^c e | z8 | z8 | D, ^F, A, D ^F A d ^f | z8 | z8 |
+V:HN inst=horn gain=0.4
+z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | [B,,^F,]8 | [A,,E,]8 | [D,A,]8 | [D,A,]8 | [D,A,]8 |
+V:VL inst=violins role=melody gain=0.6
+z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | z8 | !mp! d2 ^f2 b4 | a6 z2 | !f! d2 e2 ^f2 a2 | a4 g2 e2 | ^f8 |

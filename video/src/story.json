@@ -1,0 +1,681 @@
+{
+ "subject": {
+  "ne": "प्रमेश्वर प्रसाद साह",
+  "en": "Prameshwar Prasad Sah"
+ },
+ "sources": {
+  "copy": "client-assets/content/website-copy.json (client-approved website copy, sourceId client-profile-copy-v1)",
+  "relief": "SocialWorkAssets/ — client-supplied photographs, video and social graphic of the Rangeli–8 fire relief"
+ },
+ "lines": {
+  "c01": {
+   "ne": "मोरङ जिल्लाको सुनवर्षी क्षेत्र।",
+   "en": "Sunwarshi, in Morang district.",
+   "src": "about ¶1"
+  },
+  "c02": {
+   "ne": "यहाँका मानिस, बजार र समुदायसँग जोडिएको एउटा जीवनयात्रा।",
+   "en": "A life's journey bound up with the people, the markets and the community of this place.",
+   "src": "about ¶1, ¶3"
+  },
+  "c03": {
+   "ne": "प्रमेश्वर प्रसाद साह मोरङको सुनवर्षी क्षेत्रसँग जोडिएका सामाजिक व्यक्तित्व, उद्यमी तथा राजनीतिमा सक्रिय व्यक्ति हुनुहुन्छ।",
+   "en": "Prameshwar Prasad Sah is a social figure, an entrepreneur and a politically active citizen connected with the Sunwarshi area of Morang.",
+   "src": "about ¶1"
+  },
+  "c04": {
+   "ne": "समाजका विभिन्न वर्गसँग जोडिएर काम गर्नु उहाँको सार्वजनिक जीवनको महत्त्वपूर्ण पक्ष हो।",
+   "en": "Working with people from every section of society is an important part of his public life.",
+   "src": "about ¶3"
+  },
+  "c05": {
+   "ne": "सामाजिक सेवा, व्यापार र सार्वजनिक जीवनका विभिन्न गतिविधिमार्फत उहाँले आफ्नो जीवनयात्रा अगाडि बढाउँदै आउनुभएको छ।",
+   "en": "Through social service, business and many activities of public life, he has carried his journey forward.",
+   "src": "about ¶1"
+  },
+  "c06": {
+   "ne": "यस यात्राको एउटा प्रमुख धार हो — व्यापार र उद्यमशीलता।",
+   "en": "One of the main strands of this journey is trade and entrepreneurship.",
+   "src": "about ¶2 (transition)"
+  },
+  "c07": {
+   "ne": "उहाँको व्यावसायिक यात्रा स्थानीय व्यापार तथा आपूर्ति व्यवसायसँग जोडिएको छ।",
+   "en": "His business journey is rooted in local trade and supply businesses.",
+   "src": "business ¶1"
+  },
+  "c08": {
+   "ne": "मोरङको सुनवर्षी–९, रेनिया बजार क्षेत्रका व्यावसायिक गतिविधिमा उहाँको संलग्नता रहँदै आएको छ।",
+   "en": "He has been involved in business activity in the Reniya Bazaar area of Sunwarshi–9, Morang.",
+   "src": "business ¶1"
+  },
+  "c09": {
+   "ne": "व्यापार र आपूर्तिका साथै कृषि उद्योग तथा उत्पादनमूलक क्षेत्रसँग पनि उहाँको व्यावसायिक सम्बन्ध रहेको छ।",
+   "en": "Beyond trade and supply, his business connections extend to agro-industry and production.",
+   "src": "business ¶2"
+  },
+  "c10": {
+   "ne": "यस अनुभवले उहाँलाई व्यवस्थापन र स्थानीय आर्थिक गतिविधिसँग नजिकबाट जोडिने अवसर दिएको छ।",
+   "en": "This experience has given him the chance to work closely with management and the local economy.",
+   "src": "business ¶3"
+  },
+  "c11": {
+   "ne": "सामाजिक कार्यक्रममा सहभागिता र फाउन्डेसनसँग सम्बन्धित गतिविधिमा पनि उहाँ जोडिनुभएको छ।",
+   "en": "He has also taken part in social programmes and in foundation-related activities.",
+   "src": "social-work ¶1, ¶2"
+  },
+  "c12": {
+   "ne": "रंगेली–८ मा एक घरमा आगलागी हुँदा उहाँ प्रभावित परिवारसम्म पुग्नुभयो।",
+   "en": "When a house caught fire in Rangeli–8, he went to the affected family.",
+   "src": "SocialWorkAssets relief graphic + photographs"
+  },
+  "c13": {
+   "ne": "प्रभावित परिवारलाई चामल, दाल, लुगा, झुल र ओढ्ने–ओछ्याउने लगायतका राहत सामग्री हस्तान्तरण गरिएको थियो।",
+   "en": "Relief supplies, including rice, lentils, clothes, mosquito nets and bedding, were handed over to the family.",
+   "src": "SocialWorkAssets relief graphic (item list)"
+  },
+  "c14": {
+   "ne": "समाजका विभिन्न व्यक्ति तथा समूहसँग सहकार्य गर्दै सामाजिक गतिविधिलाई निरन्तरता दिनु उहाँको सार्वजनिक जीवनको हिस्सा बनेको छ।",
+   "en": "Continuing social work together with individuals and groups across society has become part of his public life.",
+   "src": "social-work ¶3"
+  },
+  "c15": {
+   "ne": "स्थानीय विकास तथा पूर्वाधारसम्बन्धी गतिविधिहरूमा पनि उहाँको सहभागिता रहँदै आएको छ।",
+   "en": "He has also taken part in local development and infrastructure activities.",
+   "src": "initiatives ¶1"
+  },
+  "c16": {
+   "ne": "विशेषगरी स्थानीय विद्युत् र पूर्वाधारसँग सम्बन्धित विषयहरूमा उहाँको संलग्नता रहेको छ।",
+   "en": "In particular, he has been involved in matters of local electricity and infrastructure.",
+   "src": "initiatives ¶2"
+  },
+  "c17": {
+   "ne": "समुदायका आवश्यकता पहिचान गर्ने, स्थानीय विषयमा छलफल र सहकार्य गर्ने काम उहाँको सार्वजनिक जीवनका महत्त्वपूर्ण पक्ष हुन्।",
+   "en": "Identifying community needs, and discussing and collaborating on local issues, are important parts of his public life.",
+   "src": "initiatives ¶3"
+  },
+  "c18": {
+   "ne": "सामाजिक गतिविधिसँगै उहाँ राजनीतिक क्षेत्रमा पनि सक्रिय रहँदै आउनुभएको छ।",
+   "en": "Alongside his social work, he has remained active in politics.",
+   "src": "political ¶1"
+  },
+  "c19": {
+   "ne": "समुदायसँगको निरन्तर सम्बन्ध र स्थानीय विषयमा सहभागिताले उहाँको राजनीतिक यात्रामा महत्त्वपूर्ण भूमिका खेलेको छ।",
+   "en": "His continuing ties with the community and his involvement in local issues have played an important role in his political journey.",
+   "src": "political ¶2"
+  },
+  "c20": {
+   "ne": "राजनीतिक गतिविधिमा रहँदै उहाँले स्थानीय समस्या, विकासका विषय र सार्वजनिक सरोकारसँग आफ्नो सम्बन्ध कायम राख्नुभएको छ।",
+   "en": "Through his political work, he has stayed connected with local problems, development and matters of public concern.",
+   "src": "political ¶3"
+  },
+  "c21": {
+   "ne": "व्यापार, सामाजिक सेवा र राजनीतिक सहभागिता — उहाँको सार्वजनिक जीवनका यी पक्ष आपसमा जोडिएका छन्।",
+   "en": "Business, social service and political participation: these parts of his public life are bound together.",
+   "src": "political ¶4"
+  },
+  "c22": {
+   "ne": "र यी सबैलाई जोड्ने कडी हो — समाज र समुदायसँगको निरन्तर सम्बन्ध।",
+   "en": "And what links them all is an ongoing connection with society and the community.",
+   "src": "social-work heading"
+  },
+  "c23": {
+   "ne": "यो यात्रा जारी छ।",
+   "en": "The journey continues.",
+   "src": "copy describes ongoing activity (रहँदै आउनुभएको)"
+  }
+ },
+ "text": {
+  "tagline": {
+   "ne": "सामाजिक सेवा, उद्यमशीलता र सार्वजनिक जीवन",
+   "en": "Social service, entrepreneurship and public life"
+  },
+  "titleSub": {
+   "ne": "जीवन, संघर्ष र सार्वजनिक यात्राको कथा",
+   "en": "A story of life, struggle and a public journey"
+  },
+  "endSub": {
+   "ne": "जीवन र सार्वजनिक यात्राको परिचय",
+   "en": "An introduction to a life and a public journey"
+  },
+  "place": {
+   "ne": "सुनवर्षी · मोरङ",
+   "en": "Sunwarshi · Morang"
+  },
+  "credit": {
+   "ne": "निर्माण",
+   "en": "Nayaro Technology"
+  },
+  "illustration": "चित्रात्मक प्रस्तुति"
+ },
+ "chapters": {
+  "business": {
+   "n": "०१",
+   "ne": "व्यावसायिक यात्रा",
+   "sub": "व्यापारदेखि उद्यमशीलतासम्म",
+   "en": "Business journey"
+  },
+  "social": {
+   "n": "०२",
+   "ne": "सामाजिक कार्य",
+   "sub": "समाज र समुदायसँगको निरन्तर सम्बन्ध",
+   "en": "Social work"
+  },
+  "development": {
+   "n": "०३",
+   "ne": "विकासका पहलहरू",
+   "sub": "स्थानीय पूर्वाधार तथा सामुदायिक विकास",
+   "en": "Development initiatives"
+  },
+  "political": {
+   "n": "०४",
+   "ne": "राजनीतिक यात्रा",
+   "sub": "सामाजिक सहभागिताबाट सार्वजनिक जीवनसम्म",
+   "en": "Political journey"
+  }
+ },
+ "strands": [
+  "व्यापार",
+  "सामाजिक सेवा",
+  "सार्वजनिक जीवन"
+ ],
+ "businessItems": [
+  "स्थानीय व्यापार",
+  "आपूर्ति व्यवसाय",
+  "कृषि उद्योग",
+  "उत्पादनमूलक क्षेत्र"
+ ],
+ "reliefItems": [
+  [
+   "चामल",
+   "१ कट्टा"
+  ],
+  [
+   "दाल",
+   "१ केजी"
+  ],
+  [
+   "सोयाबडी",
+   "१ केजी"
+  ],
+  [
+   "नुन",
+   "२ केजी"
+  ],
+  [
+   "लुगा",
+   "४ सेट"
+  ],
+  [
+   "झुल",
+   "२ सेट"
+  ],
+  [
+   "ओछ्याउने",
+   "२ सेट"
+  ],
+  [
+   "ओढ्ने",
+   "२ सेट"
+  ],
+  [
+   "मसला",
+   "हल्दी, धनिया"
+  ]
+ ],
+ "steps": [
+  [
+   "आवश्यकता",
+   "पहिचान"
+  ],
+  [
+   "स्थानीय विषयमा",
+   "छलफल"
+  ],
+  [
+   "विकासमा",
+   "सहकार्य"
+  ]
+ ],
+ "cuts": {
+  "full": {
+   "bpm": 72,
+   "end": 183.33,
+   "scenes": {
+    "open": 0,
+    "background": 20,
+    "business": 46.67,
+    "social": 76.67,
+    "development": 106.67,
+    "political": 130,
+    "closing": 153.33,
+    "end": 173.33
+   },
+   "shots": [
+    {
+     "id": "opening",
+     "type": "opening",
+     "t": 0,
+     "titleAt": 10.6
+    },
+    {
+     "id": "intro",
+     "type": "feature",
+     "t": 20,
+     "img": "image2.jpeg",
+     "side": "right",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "kicker": "पृष्ठभूमि",
+     "lower": {
+      "at": 2.0,
+      "name": "प्रमेश्वर प्रसाद साह",
+      "role": "सामाजिक व्यक्तित्व · उद्यमी"
+     },
+     "in": "wipe",
+     "heading": "सामाजिक सेवा, उद्यमशीलता र सार्वजनिक जीवन",
+     "ghost": "सामाजिक सेवा  ·  उद्यमशीलता  ·  सार्वजनिक जीवन"
+    },
+    {
+     "id": "strands",
+     "type": "strands",
+     "t": 33.33,
+     "in": "zoom"
+    },
+    {
+     "id": "ch-business",
+     "type": "chapter",
+     "t": 46.67,
+     "chapter": "business",
+     "bg": "image2.jpeg",
+     "in": "wipe"
+    },
+    {
+     "id": "place",
+     "type": "place",
+     "t": 52.0,
+     "in": "push"
+    },
+    {
+     "id": "business",
+     "type": "keywords",
+     "t": 64.67,
+     "img": "image1.jpeg",
+     "focus": [
+      0.5,
+      0.32
+     ],
+     "in": "wipe"
+    },
+    {
+     "id": "ch-social",
+     "type": "chapter",
+     "t": 76.67,
+     "chapter": "social",
+     "bg": "relief-scene.jpeg",
+     "in": "wipe"
+    },
+    {
+     "id": "relief-clip",
+     "type": "clip",
+     "t": 81.67,
+     "src": "relief-clip.mp4",
+     "from": 0.4,
+     "volume": 0.22,
+     "lower": {
+      "at": 1.2,
+      "name": "रंगेली–८",
+      "role": "आगलागी प्रभावित परिवारलाई राहत हस्तान्तरण"
+     },
+     "in": "zoom"
+    },
+    {
+     "id": "relief-list",
+     "type": "relief",
+     "t": 92.33,
+     "img": "relief-handover.jpeg",
+     "in": "push"
+    },
+    {
+     "id": "relief-scene",
+     "type": "photo",
+     "t": 99.33,
+     "img": "relief-scene.jpeg",
+     "focus": [
+      0.52,
+      0.38
+     ],
+     "in": "zoom",
+     "face": [
+      0.51,
+      0.17
+     ]
+    },
+    {
+     "id": "ch-development",
+     "type": "chapter",
+     "t": 106.67,
+     "chapter": "development",
+     "in": "wipe"
+    },
+    {
+     "id": "power",
+     "type": "illustration",
+     "t": 111.67,
+     "in": "zoom"
+    },
+    {
+     "id": "steps",
+     "type": "steps",
+     "t": 121.33,
+     "in": "push"
+    },
+    {
+     "id": "ch-political",
+     "type": "chapter",
+     "t": 130,
+     "chapter": "political",
+     "bg": "image3.jpeg",
+     "in": "wipe"
+    },
+    {
+     "id": "politics",
+     "type": "feature",
+     "t": 135,
+     "img": "image3.jpeg",
+     "side": "left",
+     "focus": [
+      0.5,
+      0.28
+     ],
+     "in": "push",
+     "kicker": "political",
+     "heading": "सामाजिक सहभागिताबाट सार्वजनिक जीवनसम्म",
+     "ghost": "सार्वजनिक जीवन"
+    },
+    {
+     "id": "gallery",
+     "type": "gallery",
+     "t": 141.67,
+     "imgs": [
+      "image5.jpeg",
+      "image1.jpeg",
+      "image2.jpeg",
+      "image3.jpeg",
+      "image4.jpeg"
+     ],
+     "in": "zoom"
+    },
+    {
+     "id": "converge",
+     "type": "converge",
+     "t": 153.33,
+     "in": "fade"
+    },
+    {
+     "id": "hero",
+     "type": "portrait",
+     "t": 163.33,
+     "img": "image4.jpeg",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "in": "zoom"
+    },
+    {
+     "id": "end",
+     "type": "endcard",
+     "t": 173.33,
+     "in": "fade"
+    }
+   ],
+   "captions": [
+    [
+     "c01",
+     1.4,
+     5.2
+    ],
+    [
+     "c02",
+     5.6,
+     9.6
+    ],
+    [
+     "c03",
+     21.2,
+     27.6
+    ],
+    [
+     "c04",
+     28.0,
+     33.0
+    ],
+    [
+     "c05",
+     33.8,
+     39.8
+    ],
+    [
+     "c06",
+     40.4,
+     46.0
+    ],
+    [
+     "c07",
+     52.6,
+     58.2
+    ],
+    [
+     "c08",
+     58.6,
+     64.4
+    ],
+    [
+     "c09",
+     65.0,
+     71.0
+    ],
+    [
+     "c10",
+     71.3,
+     76.5
+    ],
+    [
+     "c11",
+     82.0,
+     87.2
+    ],
+    [
+     "c12",
+     87.6,
+     92.0
+    ],
+    [
+     "c13",
+     92.8,
+     98.8
+    ],
+    [
+     "c14",
+     99.6,
+     106.2
+    ],
+    [
+     "c15",
+     112.0,
+     116.6
+    ],
+    [
+     "c16",
+     116.9,
+     121.6
+    ],
+    [
+     "c17",
+     122.0,
+     129.6
+    ],
+    [
+     "c18",
+     135.3,
+     139.9
+    ],
+    [
+     "c19",
+     140.3,
+     146.3
+    ],
+    [
+     "c20",
+     146.7,
+     153.1
+    ],
+    [
+     "c21",
+     154.0,
+     160.4
+    ],
+    [
+     "c22",
+     161.0,
+     166.8
+    ],
+    [
+     "c23",
+     167.6,
+     171.6
+    ]
+   ]
+  },
+  "teaser": {
+   "bpm": 72,
+   "end": 60,
+   "scenes": {
+    "open": 0,
+    "business": 13.33,
+    "social": 23.33,
+    "development": 36.67,
+    "political": 43.33,
+    "closing": 50,
+    "end": 55
+   },
+   "shots": [
+    {
+     "id": "opening",
+     "type": "opening",
+     "t": 0,
+     "titleAt": 0.5,
+     "short": true
+    },
+    {
+     "id": "place",
+     "type": "place",
+     "t": 13.33,
+     "kicker": "business",
+     "in": "push"
+    },
+    {
+     "id": "relief-clip",
+     "type": "clip",
+     "t": 23.33,
+     "src": "relief-clip.mp4",
+     "from": 2.0,
+     "volume": 0.22,
+     "kicker": "social",
+     "lower": {
+      "at": 0.8,
+      "name": "रंगेली–८",
+      "role": "आगलागी प्रभावित परिवारलाई राहत हस्तान्तरण"
+     },
+     "in": "wipe"
+    },
+    {
+     "id": "relief-list",
+     "type": "relief",
+     "t": 30,
+     "img": "relief-handover.jpeg",
+     "in": "push"
+    },
+    {
+     "id": "power",
+     "type": "illustration",
+     "t": 36.67,
+     "kicker": "development",
+     "in": "wipe"
+    },
+    {
+     "id": "politics",
+     "type": "feature",
+     "t": 43.33,
+     "img": "image3.jpeg",
+     "side": "left",
+     "focus": [
+      0.5,
+      0.28
+     ],
+     "kicker": "political",
+     "in": "push",
+     "heading": "सामाजिक सहभागिताबाट सार्वजनिक जीवनसम्म",
+     "ghost": "सार्वजनिक जीवन"
+    },
+    {
+     "id": "converge",
+     "type": "converge",
+     "t": 50,
+     "wordAt": 1.4,
+     "in": "zoom"
+    },
+    {
+     "id": "end",
+     "type": "endcard",
+     "t": 55,
+     "in": "fade"
+    }
+   ],
+   "captions": [
+    [
+     "c01",
+     7.3,
+     9.5
+    ],
+    [
+     "c02",
+     9.7,
+     13.2
+    ],
+    [
+     "c08",
+     14.0,
+     21.0
+    ],
+    [
+     "c12",
+     24.0,
+     29.6
+    ],
+    [
+     "c13",
+     30.6,
+     36.2
+    ],
+    [
+     "c16",
+     37.3,
+     42.8
+    ],
+    [
+     "c18",
+     44.0,
+     49.4
+    ],
+    [
+     "c22",
+     50.4,
+     55.2
+    ]
+   ]
+  }
+ }
+}

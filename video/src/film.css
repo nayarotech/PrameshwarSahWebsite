@@ -1,0 +1,213 @@
+/* Prameshwar Prasad Sah — biography film. One visual system for 16:9 (.land) and 9:16 (.port). */
+@font-face { font-family: "Serif Deva"; src: url("assets/fonts/noto-serif-devanagari-devanagari-wght-normal.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: "Serif Deva"; src: url("assets/fonts/noto-serif-devanagari-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Sans Deva"; src: url("assets/fonts/noto-sans-devanagari-devanagari-wght-normal.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: "Sans Deva"; src: url("assets/fonts/noto-sans-devanagari-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+#film {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  background: var(--navy); color: var(--paper);
+  font-family: "Sans Deva", sans-serif; font-weight: 400;
+  --deep: #0a1322; --line: color-mix(in srgb, var(--gold) 55%, transparent);
+  font-kerning: normal; text-rendering: geometricPrecision;
+}
+.serif { font-family: "Serif Deva", serif; }
+.shot { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; }
+.abs { position: absolute; }
+.fill { position: absolute; inset: 0; }
+
+/* ---------- photographs: one grade for every picture ---------- */
+.ph { position: absolute; overflow: hidden; background: var(--deep); }
+.ph img, .ph video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(.8) contrast(1.06) brightness(.96) sepia(.07); will-change: transform; }
+.ph::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(16,28,48,.10), rgba(16,28,48,.28)); mix-blend-mode: multiply; }
+.ph.fade-b { -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
+.ph.fade-l { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%); }
+.ph.fade-r { -webkit-mask-image: linear-gradient(270deg, transparent 0%, #000 22%); mask-image: linear-gradient(270deg, transparent 0%, #000 22%); }
+.ph.footage video { filter: brightness(1.38) contrast(1.1) saturate(.82) sepia(.06); }
+.blurbg { position: absolute; inset: -80px; background-size: cover; background-position: center; filter: blur(46px) brightness(.32) saturate(.55); }
+.hair { outline: 1px solid var(--line); outline-offset: 10px; }
+
+/* ---------- type ---------- */
+.kicker { font-family: "Sans Deva"; font-weight: 600; color: var(--gold); letter-spacing: .04em; display: flex; align-items: center; gap: 18px; }
+.kicker::before { content: ""; width: 44px; height: 2px; background: var(--gold); display: block; }
+.mask { display: inline-block; overflow: hidden; vertical-align: top; padding: .46em .08em .32em; margin: -.46em -.08em -.32em; }
+.mask > span { display: inline-block; will-change: transform; }
+.rule { height: 2px; background: var(--gold); transform-origin: 0 50%; }
+.latin-caps { font-family: "Serif Deva"; text-transform: uppercase; letter-spacing: .32em; color: color-mix(in srgb, var(--paper) 74%, transparent); }
+
+/* ---------- captions (the narration) ---------- */
+#captions { position: absolute; left: 0; right: 0; pointer-events: none; }
+#capscrim { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(8,14,26,.78)); }
+.cap { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); text-align: center; text-wrap: balance;
+  font-family: "Sans Deva"; font-weight: 500; color: var(--paper); opacity: 0; visibility: hidden;
+  text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+.cap .w { display: inline-block; }
+
+/* ---------- lower third ---------- */
+.lower { position: absolute; display: flex; flex-direction: column; gap: 6px; }
+.lower .rule { width: 64px; margin-bottom: 14px; }
+.lower .nm { font-family: "Serif Deva"; font-weight: 600; color: var(--paper); line-height: 1.25; }
+.lower .rl { font-weight: 500; color: var(--gold); letter-spacing: .02em; }
+
+/* ---------- chapter card ---------- */
+.ch-num { font-family: "Serif Deva"; font-weight: 300; color: var(--gold); opacity: .10; line-height: 1; }
+.ch-small { font-family: "Serif Deva"; font-weight: 500; color: var(--gold); letter-spacing: .1em; }
+.ch-title { font-family: "Serif Deva"; font-weight: 600; line-height: 1.25; color: var(--paper); }
+.ch-sub { font-family: "Serif Deva"; font-weight: 400; color: color-mix(in srgb, var(--paper) 78%, transparent); }
+.sweep { position: absolute; top: -10%; bottom: -10%; width: 55%; left: 0;
+  background: linear-gradient(100deg, transparent 0%, rgba(198,165,106,.0) 20%, rgba(198,165,106,.16) 50%, rgba(198,165,106,0) 80%, transparent 100%);
+  mix-blend-mode: screen; pointer-events: none; }
+
+/* ---------- graphics ---------- */
+svg.gfx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+svg.gfx .stroke { fill: none; stroke: var(--gold); stroke-linecap: round; }
+.label-serif { font-family: "Serif Deva"; font-weight: 500; color: var(--paper); }
+.tag { font-family: "Sans Deva"; font-weight: 500; color: color-mix(in srgb, var(--paper) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent); border-radius: 100px; padding: .35em 1em .45em; letter-spacing: .02em; }
+.dust { position: absolute; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px 2px rgba(198,165,106,.45); }
+
+.kw-row { display: flex; align-items: baseline; gap: 34px; border-top: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); }
+.kw-row .n { font-family: "Serif Deva"; color: var(--gold); font-weight: 400; }
+.kw-row .k { font-family: "Serif Deva"; font-weight: 500; color: var(--paper); }
+
+.rl-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.rl-cell { border-top: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); display: flex; flex-direction: column; gap: 4px; }
+.rl-cell .i { font-family: "Serif Deva"; font-weight: 500; color: var(--paper); }
+.rl-cell .q { font-weight: 600; color: var(--gold); }
+.rl-head { font-family: "Serif Deva"; font-weight: 500; color: var(--paper); line-height: 1.35; }
+
+.step .dot { border-radius: 50%; border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center;
+  font-family: "Serif Deva"; color: var(--gold); background: var(--navy); }
+.step .s1 { color: color-mix(in srgb, var(--paper) 70%, transparent); font-weight: 500; }
+.step .s2 { font-family: "Serif Deva"; font-weight: 600; color: var(--paper); }
+
+/* ---------- finishing layers ---------- */
+#vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 95% at 50% 45%, transparent 55%, rgba(4,8,16,.55) 100%); }
+#grain { position: absolute; inset: -64px; pointer-events: none; background-image: url("assets/texture/grain.png");
+  background-size: 384px 384px; mix-blend-mode: overlay; opacity: var(--grain); }
+#black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+
+/* ---------- orientation sizes ---------- */
+.land .cap { width: 1500px; font-size: 40px; line-height: 1.62; }
+.land #captions { bottom: 72px; }
+.land #capscrim { height: 340px; }
+.land .kicker { font-size: 26px; }
+.land .lower .nm { font-size: 44px; }
+.land .lower .rl { font-size: 25px; }
+.land .ch-num { font-size: 520px; }
+.land .ch-small { font-size: 30px; }
+.land .ch-title { font-size: 118px; }
+.land .ch-sub { font-size: 40px; }
+.land .label-serif { font-size: 44px; }
+.land .tag { font-size: 21px; }
+.land .kw-row { padding: 26px 0 22px; }
+.land .kw-row .n { font-size: 34px; width: 54px; }
+.land .kw-row .k { font-size: 60px; }
+.land .rl-cell { padding: 18px 0 20px; }
+.land .rl-cell .i { font-size: 42px; }
+.land .rl-cell .q { font-size: 29px; }
+.land .rl-head { font-size: 40px; }
+.land .step .dot { width: 92px; height: 92px; font-size: 36px; }
+.land .step .s1 { font-size: 28px; }
+.land .step .s2 { font-size: 60px; }
+.land .latin-caps { font-size: 22px; }
+
+.port .cap { width: 960px; font-size: 46px; line-height: 1.58; }
+.port #captions { bottom: 300px; }
+.port #capscrim { height: 820px; }
+.port .kicker { font-size: 30px; }
+.port .lower .nm { font-size: 50px; }
+.port .lower .rl { font-size: 28px; }
+.port .ch-num { font-size: 560px; }
+.port .ch-small { font-size: 34px; }
+.port .ch-title { font-size: 112px; }
+.port .ch-sub { font-size: 42px; }
+.port .label-serif { font-size: 48px; }
+.port .tag { font-size: 24px; }
+.port .kw-row { padding: 24px 0 20px; }
+.port .kw-row .n { font-size: 36px; width: 56px; }
+.port .kw-row .k { font-size: 58px; }
+.port .rl-cell { padding: 12px 0 14px; }
+.port .rl-cell .i { font-size: 40px; line-height: 1.4; }
+.port .rl-cell .q { font-size: 28px; }
+.port .rl-head { font-size: 42px; }
+.port .step .dot { width: 96px; height: 96px; font-size: 38px; }
+.port .step .s1 { font-size: 30px; }
+.port .step .s2 { font-size: 64px; }
+.port .latin-caps { font-size: 24px; }
+
+/* ================= premium motion layer ================= */
+#fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+/* the subject, cut out */
+.cutout { pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 99%); mask-image: linear-gradient(180deg, #000 80%, transparent 99%); }
+.cutout img { width: 100%; height: 100%; display: block; object-fit: fill;
+  filter: saturate(.86) contrast(1.06) brightness(.98) sepia(.05)
+          drop-shadow(0 0 1.5px rgba(232,206,150,.85)) drop-shadow(0 0 22px rgba(198,165,106,.28)) drop-shadow(0 40px 60px rgba(0,0,0,.55)); }
+.cutout.dim { filter: brightness(.42) saturate(.6); }
+
+/* gold type, with a shine that travels across it */
+.gold { background-image: linear-gradient(100deg, #9c7a45 0%, #c6a56a 22%, #f4e2b4 38%, #c6a56a 52%, #8e6d3d 72%, #d9bd85 88%, #a9864f 100%);
+  background-size: 260% 100%; background-position: 130% 0%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-fill-color: transparent; }
+.mega { font-weight: 700; line-height: 1.06; white-space: nowrap; }
+.ghost { font-family: "Serif Deva"; font-weight: 700; color: rgba(245,242,236,.055); line-height: 1.2; pointer-events: none; }
+.ch-num.gold { opacity: .16; }
+
+/* chips (strand labels) */
+.chip { font-family: "Serif Deva"; font-weight: 500; color: var(--paper); background: rgba(16,28,48,.6);
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); border-radius: 100px; padding: .18em .8em .3em;
+  backdrop-filter: blur(6px); }
+.land .chip { font-size: 38px; }
+.port .chip { font-size: 40px; }
+
+/* light */
+.leak { position: absolute; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+  background: radial-gradient(closest-side, rgba(255,196,120,.55), rgba(222,150,70,.22) 45%, rgba(198,120,60,0) 100%); }
+.leak.cool { background: radial-gradient(closest-side, rgba(150,180,255,.35), rgba(90,120,200,.12) 45%, rgba(60,90,160,0) 100%); }
+.streak { position: absolute; height: 3px; pointer-events: none; mix-blend-mode: screen; opacity: 0; transform-origin: 50% 50%;
+  background: linear-gradient(90deg, transparent 0%, rgba(198,165,106,.0) 20%, rgba(255,236,196,.95) 50%, rgba(198,165,106,0) 80%, transparent 100%);
+  box-shadow: 0 0 18px 4px rgba(232,198,130,.55), 0 0 60px 10px rgba(198,165,106,.25); }
+.flash { border-radius: 50%; mix-blend-mode: screen; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(255,240,205,.95), rgba(232,198,130,.45) 30%, rgba(198,165,106,0) 70%); }
+.dust.near { filter: blur(5px); box-shadow: 0 0 22px 6px rgba(198,165,106,.35); }
+svg.gfx .stroke.glow { filter: drop-shadow(0 0 4px rgba(232,206,150,.9)) drop-shadow(0 0 14px rgba(198,165,106,.55)); }
+
+/* the gold thread that draws each wipe */
+.wipe-line { position: absolute; top: -5%; height: 110%; width: 3px; left: 0; opacity: 0;
+  background: linear-gradient(180deg, transparent, #f4e2b4 20%, #fff3d6 50%, #f4e2b4 80%, transparent);
+  box-shadow: 0 0 16px 4px rgba(232,198,130,.8), 0 0 80px 30px rgba(198,165,106,.28); }
+.thread { height: 2px; box-shadow: 0 0 10px rgba(232,198,130,.7); }
+
+/* place: a grid plane, a beacon */
+.plane { transform-origin: 50% 50%;
+  background-image: linear-gradient(rgba(198,165,106,.16) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(198,165,106,.16) 1.5px, transparent 1.5px);
+  background-size: 120px 120px; }
+.beam { transform-origin: 50% 100%; background: linear-gradient(0deg, rgba(255,236,196,.95), rgba(198,165,106,.5) 40%, rgba(198,165,106,0));
+  box-shadow: 0 0 24px 6px rgba(198,165,106,.35); border-radius: 3px; }
+.pin { width: 22px; height: 22px; border-radius: 50%; background: #f4e2b4; box-shadow: 0 0 20px 8px rgba(232,198,130,.7), 0 0 70px 24px rgba(198,165,106,.35); }
+
+/* callout over a photograph */
+.callout .nm { font-family: "Serif Deva"; font-weight: 600; color: var(--paper); text-shadow: 0 2px 16px rgba(0,0,0,.8); }
+.callout .rl { font-weight: 600; color: var(--gold); text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+.land .callout .nm { font-size: 40px; } .land .callout .rl { font-size: 24px; }
+.port .callout .nm { font-size: 40px; } .port .callout .rl { font-size: 26px; }
+
+/* relief cards */
+.rl-grid.cards { gap: 14px; }
+.rl-card { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px 16px; transform-origin: 50% 0%;
+  background: linear-gradient(160deg, rgba(245,242,236,.07), rgba(245,242,236,.02)); border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  border-radius: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.rl-card .i { font-family: "Serif Deva"; font-weight: 500; color: var(--paper); }
+.rl-card .q { font-weight: 600; color: var(--gold); }
+.land .rl-card .i { font-size: 38px; } .land .rl-card .q { font-size: 26px; }
+.port .rl-card .i { font-size: 38px; } .port .rl-card .q { font-size: 27px; }
+
+/* gallery cards in space */
+.card3d { transform-style: preserve-3d; -webkit-box-reflect: below 14px linear-gradient(transparent 62%, rgba(0,0,0,.22)); }
+.card3d .ph { box-shadow: 0 30px 70px rgba(0,0,0,.55); }
