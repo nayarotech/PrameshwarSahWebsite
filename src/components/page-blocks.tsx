@@ -301,7 +301,7 @@ function renderBlock(block: Block, ctx: BlockContext): React.ReactNode {
       );
     }
     case 'gallery': {
-      const images = block.imageIds.map(image).filter((m): m is Media => !!m);
+      const images = [...new Set(block.imageIds)].map(image).filter((m): m is Media => !!m);
       if (!images.length)
         return preview ? <PreviewNote>Choose photos for this gallery</PreviewNote> : null;
       return (

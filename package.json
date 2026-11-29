@@ -24,7 +24,8 @@
     "data:export": "node --import tsx scripts/site-data.ts export",
     "data:import": "node --import tsx scripts/site-data.ts import",
     "photos:field": "node --import tsx scripts/import-field-photos.ts",
-    "build:cpanel": "prisma generate && NODE_ENV=production NEXT_BUILD_CPUS=1 TOKIO_WORKER_THREADS=2 next build --webpack"
+    "build:cpanel": "prisma generate && NODE_ENV=production NEXT_BUILD_CPUS=1 TOKIO_WORKER_THREADS=2 next build --webpack",
+    "photos:simple": "node --import tsx scripts/apply-simple-photos.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1000.0",

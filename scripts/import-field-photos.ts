@@ -217,23 +217,27 @@ try {
       const at = about < 0 ? 1 : about + 1;
       next = [...next.slice(0, at), workCards('field-cards', true), ...next.slice(at)];
     }
-    // Homepage gallery: a mix of field work and portraits.
-    return next.map((b) =>
-      b.type === 'gallery' && !b.id.startsWith('field-')
-        ? {
-            ...b,
-            heading: l('तस्बिर सङ्ग्रह', 'Photo gallery'),
-            imageIds: [
-              id('temple-group.jpg'),
-              id('relief-family-group.jpg'),
-              ...b.imageIds.slice(0, 1),
-              id('fire-relief-at-site.jpg'),
-              id('temple-discussion.jpg'),
-              ...b.imageIds.slice(1, 2),
-            ],
-          }
-        : b,
-    );
+    // Homepage gallery: a mix of field work and portraits. Portraits are the gallery's
+    // non-field photos, so running the script again does not repeat field photos.
+    const fieldIds = new Set(allField);
+    return next.map((b) => {
+      if (b.type !== 'gallery' || b.id.startsWith('field-')) return b;
+      const portraits = b.imageIds.filter((x) => !fieldIds.has(x));
+      return {
+        ...b,
+        heading: l('तस्बिर सङ्ग्रह', 'Photo gallery'),
+        imageIds: [
+          ...new Set([
+            id('temple-group.jpg'),
+            id('relief-family-group.jpg'),
+            ...portraits.slice(0, 1),
+            id('fire-relief-at-site.jpg'),
+            id('temple-discussion.jpg'),
+            ...portraits.slice(1, 2),
+          ]),
+        ],
+      };
+    });
   });
 
   await placeOnPage('social-work', (blocks) =>

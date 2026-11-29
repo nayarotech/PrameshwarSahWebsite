@@ -394,7 +394,11 @@ export const blockSchema = z.object({
   body: lz(150_000),
   imageId: id,
   imageSide: z.enum(['left', 'right']).default('left'),
-  imageIds: z.array(z.string().max(80)).max(40).default([]),
+  imageIds: z
+    .array(z.string().max(80))
+    .max(40)
+    .default([])
+    .transform((ids) => [...new Set(ids)]),
   buttons: z.array(z.object({ label: lz(80), href })).max(3).default([]),
   items: z
     .array(
