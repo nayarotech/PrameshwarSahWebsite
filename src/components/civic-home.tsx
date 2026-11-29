@@ -134,9 +134,15 @@ export function ProfileIntroduction({
 export function CivicDirectory({
   locale,
   overviews = [],
+  eyebrow,
+  heading,
+  text,
 }: {
   locale: Locale;
   overviews?: PublicPost[];
+  eyebrow?: string;
+  heading?: string;
+  text?: string;
 }) {
   const ne = locale === 'ne';
   const icons = {
@@ -182,15 +188,18 @@ export function CivicDirectory({
       <div className="wrap">
         <div className="civic-section-head">
           <div>
-            <span className="civic-kicker">
-              {ne ? 'जानकारी र गतिविधि' : 'Information & activities'}
-            </span>
-            <h2>{ne ? 'जानकारी र गतिविधिहरू' : 'Information & activities'}</h2>
+            {(eyebrow ?? true) && (
+              <span className="civic-kicker">
+                {eyebrow ?? (ne ? 'जानकारी र गतिविधि' : 'Information & activities')}
+              </span>
+            )}
+            <h2>{heading || (ne ? 'जानकारी र गतिविधिहरू' : 'Information & activities')}</h2>
           </div>
           <p>
-            {ne
-              ? 'परिचयदेखि सार्वजनिक प्रकाशनसम्म—आवश्यक जानकारी एकै ठाउँमा।'
-              : 'From the profile to public publications, find the information you need in one place.'}
+            {text ??
+              (ne
+                ? 'परिचयदेखि सार्वजनिक प्रकाशनसम्म—आवश्यक जानकारी एकै ठाउँमा।'
+                : 'From the profile to public publications, find the information you need in one place.')}
           </p>
         </div>
         <div className="civic-directory-grid">

@@ -7,6 +7,7 @@ import { checkOrigin, errorResponse, HttpError, jsonBody } from '@/lib/security'
 import { saveEntry, transition } from '@/lib/content';
 import { settingsSchema, passwordSchema } from '@/lib/validation';
 import { deleteObject } from '@/lib/storage';
+import { publishLayout, resetLayout, saveLayoutDraft } from '@/lib/page-layouts';
 export async function POST(request: Request) {
   try {
     checkOrigin(request);
@@ -14,6 +15,14 @@ export async function POST(request: Request) {
     const b = await jsonBody(request);
     const action = z.string().parse(b.action);
     if (action === 'save') return Response.json(await saveEntry(b.content, user));
+    if (action === 'layout-save')
+      return Response.json(await saveLayoutDraft(z.string().parse(b.key), b.blocks, user));
+    if (action === 'layout-publish')
+      return Response.json(await publishLayout(z.string().parse(b.key), b.blocks, user));
+    if (action === 'layout-reset')
+      return Response.json(
+        await resetLayout(z.string().parse(b.key), z.enum(['discard', 'default']).parse(b.mode), user),
+      );
     if (action === 'content-delete') {
       if (!can(user, 'content:publish'))
         throw new HttpError(403, 'Only a publisher can delete content.');

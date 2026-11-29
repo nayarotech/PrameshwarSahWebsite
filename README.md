@@ -30,6 +30,7 @@ If Prisma reports `Can't reach database server at 127.0.0.1:55439`, restart with
 ## What is included
 
 - `/ne` and `/en`: homepage, biography, business journey, political journey, social work, initiatives, news, articles, galleries, events, contact and privacy.
+- `/admin/pages`: a section-based page builder for every public page (home, profile pages, list pages, contact, privacy). Add, reorder (drag or arrows), hide, duplicate and delete sections; edit headings, subtext, formatted text, buttons, cards, timelines, quotes and photos in Nepali and English; pick or upload photos with alt text in place; see a live draft preview at desktop, tablet or mobile size and click a section in it to edit it. Changes autosave as a draft and reach visitors only after **Publish**. Pages never edited keep their built-in layout. The admin interface itself switches between नेपाली and English from the top bar (stored in the `admin_lang` cookie).
 - `/admin`: real counts, content CRUD, Tiptap editor, autosave, draft previews, verification, review, approval, publication, scheduling, unpublishing, archiving and revision restoration.
 - Media uploads with decoding/signature checks, pixel and byte limits, metadata stripping, WebP optimization, responsive variants, alt text, captions, credits, public permission and protected delivery/deletion.
 - Inquiry inbox with search, statuses, private notes, safe CSV export and configurable retention.

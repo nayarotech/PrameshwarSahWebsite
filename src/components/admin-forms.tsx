@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowDown, ArrowUp, Check, Plus, Save, Trash2, Upload, X } from 'lucide-react';
 import type { Media, ContactInquiry } from '@prisma/client';
 import { defaultSettings, routes, Settings } from '@/lib/config';
+import { useT } from './admin-lang';
 export async function adminRequest(body: unknown) {
   const response = await fetch('/api/admin', {
     method: 'POST',
@@ -37,6 +38,7 @@ export function MediaManager({
   media: (Media & { usage: number })[];
   canPublish: boolean;
 }) {
+  const t = useT();
   const router = useRouter(),
     dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState<(Media & { usage: number }) | null>(null),
@@ -63,7 +65,10 @@ export function MediaManager({
         const result = JSON.parse(xhr.responseText);
         if (xhr.status >= 400) throw new Error(result.error);
         setMessage(
-          `${result.media.length} तस्बिर सुरक्षित भयो। सार्वजनिक प्रयोगका लागि alt text र अनुमति जाँच गर्नुहोस्।`,
+          t(
+            `${result.media.length} तस्बिर सुरक्षित भयो। सार्वजनिक प्रयोगका लागि alt text र अनुमति जाँच गर्नुहोस्।`,
+            `${result.media.length} photo(s) saved. Check alt text and permission before public use.`,
+          ),
         );
         router.refresh();
       } catch (e) {
@@ -86,7 +91,7 @@ export function MediaManager({
       <div className="upload-box">
         <label className="upload-label">
           <Upload size={22} aria-hidden="true" />
-          <span>तस्बिर अपलोड गर्नुहोस् / Upload photographs</span>
+          <span>{t('तस्बिर अपलोड गर्नुहोस्', 'Upload photographs')}</span>
           <input
             type="file"
             name="files"
@@ -99,7 +104,7 @@ export function MediaManager({
             }}
           />
         </label>
-        <p>JPEG, PNG, WebP, AVIF · 15 MB प्रति तस्बिर · एकपटकमा १० फाइलसम्म</p>
+        <p>JPEG, PNG, WebP, AVIF · {t('15 MB प्रति तस्बिर · एकपटकमा १० फाइलसम्म', '15 MB per photo · up to 10 files at once')}</p>
         {progress !== null && (
           <>
             <progress
@@ -108,7 +113,7 @@ export function MediaManager({
               max={100}
               aria-label="Upload progress"
             />
-            <p role="status">{progress === 100 ? 'तस्बिर प्रशोधन गर्दै…' : `${progress}% अपलोड भयो`}</p>
+            <p role="status">{progress === 100 ? t('तस्बिर प्रशोधन गर्दै…', 'Processing photos…') : t(`${progress}% अपलोड भयो`, `${progress}% uploaded`)}</p>
           </>
         )}
       </div>
@@ -118,14 +123,14 @@ export function MediaManager({
           ref={search}
           aria-label="Search media"
           name="q"
-          placeholder="फाइल वा alt text खोज्नुहोस्…"
+          placeholder={t('फाइल वा alt text खोज्नुहोस्…', 'Search file name or alt text…')}
           defaultValue={
             typeof window !== 'undefined'
               ? new URLSearchParams(window.location.search).get('q') || ''
               : ''
           }
         />
-        <button className="btn btn-secondary btn-small">खोज्नुहोस्</button>
+        <button className="btn btn-secondary btn-small">{t('खोज्नुहोस्', 'Search')}</button>
       </form>
       {media.length ? (
         <div className="media-grid">
@@ -146,7 +151,7 @@ export function MediaManager({
                   {m.width} × {m.height} · {Math.round(m.size / 1024)} KB · {m.usage} uses
                 </p>
                 <span className={`state ${m.approvedPublic ? 'state-APPROVED' : ''}`}>
-                  {m.approvedPublic ? 'Public permission granted' : 'निजी / Private'}
+                  {m.approvedPublic ? t('सार्वजनिक अनुमति छ', 'Public permission granted') : t('निजी', 'Private')}
                 </span>
               </div>
             </article>
@@ -156,14 +161,14 @@ export function MediaManager({
         <div className="admin-panel">
           <div className="admin-empty">
             <Upload size={24} />
-            <h3>तस्बिरहरू यहाँ सुरक्षित राख्नुहोस्।</h3>
-            <p>तस्बिर अपलोड गरेपछि विवरण र सार्वजनिक प्रयोगको अनुमति थप्नुहोस्।</p>
+            <h3>{t('तस्बिरहरू यहाँ सुरक्षित राख्नुहोस्।', 'Keep your photos here.')}</h3>
+            <p>{t('तस्बिर अपलोड गरेपछि विवरण र सार्वजनिक प्रयोगको अनुमति थप्नुहोस्।', 'After uploading, add descriptions and public-use permission.')}</p>
           </div>
         </div>
       )}
       <dialog className="admin-dialog" ref={dialog} onClose={() => setSelected(null)}>
         <div className="panel-head">
-          <h2>तस्बिरको विवरण</h2>
+          <h2>{t('तस्बिरको विवरण', 'Photo details')}</h2>
           <button
             className="icon-button"
             onClick={() => dialog.current?.close()}
@@ -192,7 +197,7 @@ export function MediaManager({
                     approvedPublic: selected.approvedPublic,
                   },
                 });
-                setMessage('तस्बिरको विवरण सुरक्षित भयो।');
+                setMessage(t('तस्बिरको विवरण सुरक्षित भयो।', 'Photo details saved.'));
                 dialog.current?.close();
                 router.refresh();
               } catch (e) {
@@ -210,7 +215,7 @@ export function MediaManager({
             />
             <div className="form-pair">
               <label>
-                नेपाली alt text
+                {t('नेपाली alt text', 'Nepali alt text')}
                 <input
                   value={selected.altNe}
                   onChange={(e) => setSelected({ ...selected, altNe: e.target.value })}
@@ -227,7 +232,7 @@ export function MediaManager({
               </label>
             </div>
             <label>
-              नेपाली caption
+              {t('नेपाली क्याप्सन', 'Nepali caption')}
               <textarea
                 value={selected.captionNe}
                 onChange={(e) => setSelected({ ...selected, captionNe: e.target.value })}
@@ -245,7 +250,7 @@ export function MediaManager({
               />
             </label>
             <label>
-              तस्बिर श्रेय / Photo credit
+              {t('तस्बिर श्रेय', 'Photo credit')}
               <input
                 value={selected.credit}
                 onChange={(e) => setSelected({ ...selected, credit: e.target.value })}
@@ -259,7 +264,7 @@ export function MediaManager({
                 checked={selected.approvedPublic}
                 onChange={(e) => setSelected({ ...selected, approvedPublic: e.target.checked })}
               />
-              यो तस्बिर सार्वजनिक रूपमा प्रयोग गर्ने अनुमति छ।
+              {t('यो तस्बिर सार्वजनिक रूपमा प्रयोग गर्ने अनुमति छ।', 'This photo may be used publicly.')}
             </label>
             <p style={{ fontSize: 11 }}>
               Grant permission only for approved public photographs. Private supporting documents
@@ -273,7 +278,7 @@ export function MediaManager({
             <div className="admin-actions">
               <button type="submit" className="btn btn-primary btn-small" disabled={pending}>
                 <Save size={14} />
-                सुरक्षित गर्नुहोस्
+                {t('सुरक्षित गर्नुहोस्', 'Save')}
               </button>
               {canPublish && (
                 <button
@@ -291,7 +296,7 @@ export function MediaManager({
                     try {
                       await adminRequest({ action: 'media-delete', id: selected.id });
                       dialog.current?.close();
-                      setMessage('तस्बिर हटाइयो।');
+                      setMessage(t('तस्बिर हटाइयो।', 'Photo deleted.'));
                       router.refresh();
                     } catch (e) {
                       setError(e instanceof Error ? e.message : 'Delete failed.');
@@ -301,7 +306,7 @@ export function MediaManager({
                   }}
                 >
                   <Trash2 size={14} />
-                  हटाउनुहोस्
+                  {t('हटाउनुहोस्', 'Delete')}
                 </button>
               )}
             </div>
@@ -312,6 +317,7 @@ export function MediaManager({
   );
 }
 export function InquiryCard({ inquiry }: { inquiry: ContactInquiry }) {
+  const t = useT();
   const router = useRouter();
   const [status, setStatus] = useState(inquiry.status),
     [notes, setNotes] = useState(inquiry.notes),
@@ -328,7 +334,7 @@ export function InquiryCard({ inquiry }: { inquiry: ContactInquiry }) {
     setError('');
     try {
       await adminRequest({ action, id: inquiry.id, status, notes });
-      setMessage('सुरक्षित भयो।');
+      setMessage(t('सुरक्षित भयो।', 'Saved.'));
       router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Please try again.');
@@ -360,7 +366,7 @@ export function InquiryCard({ inquiry }: { inquiry: ContactInquiry }) {
       </div>
       <p className="inquiry-body">{inquiry.message}</p>
       <details>
-        <summary>आन्तरिक टिप्पणी / Internal notes</summary>
+        <summary>{t('आन्तरिक टिप्पणी', 'Internal notes')}</summary>
         <label>
           <span className="sr-only">Internal notes</span>
           <textarea
@@ -375,9 +381,9 @@ export function InquiryCard({ inquiry }: { inquiry: ContactInquiry }) {
         <label>
           <span className="sr-only">Inquiry status</span>
           <select value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="NEW">नयाँ / New</option>
-            <option value="IN_PROGRESS">प्रक्रियामा / In progress</option>
-            <option value="RESOLVED">समाधान / Resolved</option>
+            <option value="NEW">{t('नयाँ', 'New')}</option>
+            <option value="IN_PROGRESS">{t('प्रक्रियामा', 'In progress')}</option>
+            <option value="RESOLVED">{t('समाधान', 'Resolved')}</option>
           </select>
         </label>
         <button
@@ -385,7 +391,7 @@ export function InquiryCard({ inquiry }: { inquiry: ContactInquiry }) {
           disabled={pending}
           onClick={() => void act('inquiry-update')}
         >
-          सुरक्षित गर्नुहोस्
+          {t('सुरक्षित गर्नुहोस्', 'Save')}
         </button>
         <button
           className="text-button"
@@ -393,7 +399,7 @@ export function InquiryCard({ inquiry }: { inquiry: ContactInquiry }) {
           onClick={() => void act('inquiry-delete')}
         >
           <Trash2 size={14} />
-          हटाउनुहोस्
+          {t('हटाउनुहोस्', 'Delete')}
         </button>
       </div>
       <Feedback error={error} message={message} />
@@ -412,6 +418,7 @@ export function SettingsForm({
   media: Media[];
   entries: { id: string; title: string }[];
 }) {
+  const t = useT();
   const router = useRouter();
   const [data, setData] = useState({ ...defaultSettings, ...initial }),
     [nav, setNav] = useState(navigation),
@@ -445,7 +452,11 @@ export function SettingsForm({
     setMessage('');
     try {
       await adminRequest({ action: 'settings', settings: data, navigation: nav, publish });
-      setMessage(publish ? 'सेटिङ वेबसाइटमा प्रकाशित भयो।' : 'सेटिङ मस्यौदा सुरक्षित भयो।');
+      setMessage(
+        publish
+          ? t('सेटिङ वेबसाइटमा प्रकाशित भयो।', 'Settings published to the website.')
+          : t('सेटिङ मस्यौदा सुरक्षित भयो।', 'Settings draft saved.'),
+      );
       router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Please try again.');
@@ -464,28 +475,28 @@ export function SettingsForm({
       <div className="settings-grid">
         <section className="admin-panel">
           <div className="panel-head">
-            <h2>पहिचान / Identity</h2>
+            <h2>{t('पहिचान', 'Identity')}</h2>
           </div>
           <div className="panel-body">
-            {field('nameNe', 'नेपाली नाम')}
-            {field('nameEn', 'English name')}
-            {field('introNe', 'गृहपृष्ठको नेपाली परिचय')}
-            {field('introEn', 'Home introduction in English')}
+            {field('nameNe', t('नेपाली नाम', 'Name in Nepali'))}
+            {field('nameEn', t('अङ्ग्रेजी नाम', 'Name in English'))}
+            {field('introNe', t('गृहपृष्ठको नेपाली परिचय', 'Home introduction in Nepali'))}
+            {field('introEn', t('गृहपृष्ठको अङ्ग्रेजी परिचय', 'Home introduction in English'))}
             {(['portraitId', 'profilePortraitId', 'logoId'] as const).map((key) => (
               <label key={key}>
                 {key === 'portraitId'
-                  ? 'गृहपृष्ठ portrait / Homepage portrait'
+                  ? t('गृहपृष्ठको तस्बिर', 'Homepage portrait')
                   : key === 'profilePortraitId'
-                    ? 'परिचय portrait / Profile portrait'
-                    : 'Logo'}
+                    ? t('परिचयको तस्बिर', 'Profile portrait')
+                    : t('लोगो', 'Logo')}
                 <select
                   value={data[key]}
                   onChange={(e) => setData({ ...data, [key]: e.target.value })}
                 >
                   <option value="">
                     {key === 'profilePortraitId'
-                      ? 'गृहपृष्ठको तस्बिर प्रयोग गर्ने / Use homepage portrait'
-                      : 'नराख्ने / None'}
+                      ? t('गृहपृष्ठको तस्बिर प्रयोग गर्ने', 'Use homepage portrait')
+                      : t('नराख्ने', 'None')}
                   </option>
                   {media.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -496,7 +507,7 @@ export function SettingsForm({
               </label>
             ))}
             <label>
-              Heading typography
+              {t('शीर्षकको अक्षर', 'Heading typography')}
               <select
                 value={data.headingFont}
                 onChange={(e) => setData({ ...data, headingFont: e.target.value })}
@@ -505,19 +516,19 @@ export function SettingsForm({
                 <option value="sans">Noto Sans Devanagari</option>
               </select>
             </label>
-            {field('primaryColor', 'ब्रान्ड रङ / Brand color', 'color')}
+            {field('primaryColor', t('ब्रान्ड रङ', 'Brand colour'), 'color')}
             <p style={{ fontSize: 11 }}>
-              Choose a dark brand color with at least 4.5:1 contrast against white.
+              {t('सेतो पृष्ठभूमिमा कम्तीमा 4.5:1 कन्ट्रास्ट भएको गाढा रङ छान्नुहोस्।', 'Choose a dark brand colour with at least 4.5:1 contrast against white.')}
             </p>
           </div>
         </section>
         <section className="admin-panel">
           <div className="panel-head">
-            <h2>आधिकारिक सम्पर्क / Contact</h2>
+            <h2>{t('आधिकारिक सम्पर्क', 'Contact')}</h2>
           </div>
           <div className="panel-body">
-            {field('contactNe', 'प्रमाणित नेपाली ठेगाना')}
-            {field('contactEn', 'Verified address in English')}
+            {field('contactNe', t('प्रमाणित नेपाली ठेगाना', 'Verified address in Nepali'))}
+            {field('contactEn', t('प्रमाणित अङ्ग्रेजी ठेगाना', 'Verified address in English'))}
             {field('email', 'Public email', 'email')}
             {field('phone', 'Verified telephone')}
             <p style={{ fontSize: 11 }}>Publish only approved official contact channels.</p>
@@ -559,7 +570,7 @@ export function SettingsForm({
                     setData({ ...data, social: data.social.filter((_, j) => i !== j) })
                   }
                 >
-                  Remove link
+                  {t('लिङ्क हटाउनुहोस्', 'Remove link')}
                 </button>
               </div>
             ))}
@@ -568,20 +579,20 @@ export function SettingsForm({
               onClick={() => setData({ ...data, social: [...data.social, { label: '', url: '' }] })}
             >
               <Plus size={14} />
-              Social link थप्नुहोस्
+              {t('सामाजिक सञ्जाल लिङ्क थप्नुहोस्', 'Add social link')}
             </button>
           </div>
         </section>
         <section className="admin-panel">
           <div className="panel-head">
-            <h2>गृहपृष्ठ संरचना / Homepage</h2>
+            <h2>{t('गृहपृष्ठ संरचना', 'Homepage')}</h2>
           </div>
           <div className="panel-body">
             <p style={{ fontSize: 11 }}>
-              Reorder or hide sections. Empty publication sections stay hidden automatically.
+              {t('गृहपृष्ठको पूरा डिजाइन अब "पृष्ठ सम्पादक" बाट गरिन्छ। यहाँका खण्ड र तस्बिर मूल ढाँचाका लागि मात्र हुन्।', 'The homepage is now designed in the Page builder. These sections and photos only set up the original layout.')}
             </p>
             <label>
-              गृहपृष्ठका तस्बिरहरू / Homepage photographs
+              {t('गृहपृष्ठका तस्बिरहरू', 'Homepage photographs')}
               <select
                 multiple
                 size={5}
@@ -633,7 +644,7 @@ export function SettingsForm({
               </div>
             ))}
             <label>
-              खण्ड थप्नुहोस् / Add section
+              {t('खण्ड थप्नुहोस्', 'Add section')}
               <select
                 value=""
                 onChange={(e) =>
@@ -641,18 +652,18 @@ export function SettingsForm({
                   setData({ ...data, sections: [...data.sections, e.target.value] })
                 }
               >
-                <option value="">छान्नुहोस्…</option>
+                <option value="">{t('छान्नुहोस्…', 'Choose…')}</option>
                 {routes
                   .filter((r) => r.kind && !data.sections.includes(r.path))
                   .map((r) => (
                     <option value={r.path} key={r.path}>
-                      {r.ne} / {r.en}
+                      {t(r.ne, r.en)}
                     </option>
                   ))}
               </select>
             </label>
             <label>
-              विशेष सामग्री / Featured content
+              {t('विशेष सामग्री', 'Featured content')}
               <select
                 multiple
                 size={5}
@@ -678,7 +689,7 @@ export function SettingsForm({
         </section>
         <section className="admin-panel">
           <div className="panel-head">
-            <h2>नेभिगेसन / Navigation</h2>
+            <h2>{t('नेभिगेसन', 'Navigation')}</h2>
           </div>
           <div className="panel-body">
             {nav.map((n, i) => (
@@ -734,18 +745,18 @@ export function SettingsForm({
         </section>
         <section className="admin-panel">
           <div className="panel-head">
-            <h2>SEO र फुटर</h2>
+            <h2>{t('SEO र फुटर', 'SEO & footer')}</h2>
           </div>
           <div className="panel-body">
             {field('seoNe', 'Default SEO description — नेपाली')}
             {field('seoEn', 'Default SEO description — English')}
-            {field('footerNe', 'नेपाली फुटर')}
-            {field('footerEn', 'English footer')}
+            {field('footerNe', t('नेपाली फुटर', 'Footer note in Nepali'))}
+            {field('footerEn', t('अङ्ग्रेजी फुटर', 'Footer note in English'))}
           </div>
         </section>
         <section className="admin-panel">
           <div className="panel-head">
-            <h2>भाषा र गोपनीयता</h2>
+            <h2>{t('भाषा र गोपनीयता', 'Languages & privacy')}</h2>
           </div>
           <div className="panel-body">
             {['ne', 'en'].map((locale) => (
@@ -762,13 +773,12 @@ export function SettingsForm({
                     })
                   }
                 />
-                {locale === 'ne' ? 'नेपाली (primary)' : 'English (secondary)'}
+                {locale === 'ne' ? t('नेपाली (मुख्य)', 'Nepali (primary)') : t('अङ्ग्रेजी (दोस्रो)', 'English (secondary)')}
               </label>
             ))}
-            {field('retentionDays', 'सन्देश राख्ने दिन / Inquiry retention (7–730)', 'number')}
+            {field('retentionDays', t('सन्देश राख्ने दिन (७–७३०)', 'Inquiry retention in days (7–730)'), 'number')}
             <p style={{ fontSize: 11 }}>
-              The scheduled maintenance job permanently removes older inquiries. Use the Inbox
-              retention action to run it manually.
+              {t('यसभन्दा पुराना सन्देश स्वतः स्थायी रूपमा हटाइन्छन्। इनबक्सबाट हातैले पनि चलाउन सकिन्छ।', 'Older inquiries are removed permanently by the scheduled job. You can also run it from the Inbox.')}
             </p>
           </div>
         </section>
@@ -776,11 +786,11 @@ export function SettingsForm({
       <div className="settings-sticky-actions">
         <button className="btn btn-secondary" onClick={() => void save(false)} disabled={pending}>
           <Save size={15} />
-          मस्यौदा सुरक्षित
+          {t('मस्यौदा सुरक्षित', 'Save draft')}
         </button>
         <button className="btn btn-primary" onClick={() => void save(true)} disabled={pending}>
           <Check size={15} />
-          सेटिङ प्रकाशित गर्नुहोस्
+          {t('सेटिङ प्रकाशित गर्नुहोस्', 'Publish settings')}
         </button>
       </div>
     </>
@@ -793,6 +803,7 @@ export function UsersManager({
   users: { id: string; name: string; email: string; roleName: string; disabled: boolean }[];
   currentId: string;
 }) {
+  const t = useT();
   const router = useRouter();
   const [pending, setPending] = useState(false),
     [error, setError] = useState(''),
@@ -805,7 +816,7 @@ export function UsersManager({
         action: 'user-update',
         user: { id: user.id, roleName: user.roleName, disabled: user.disabled },
       });
-      setMessage('खाताको पहुँच अद्यावधिक भयो।');
+      setMessage(t('खाताको पहुँच अद्यावधिक भयो।', 'Account access updated.'));
       router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Please try again.');
@@ -829,7 +840,7 @@ export function UsersManager({
       </div>
       <section className="admin-panel">
         <div className="panel-head">
-          <h2>नयाँ प्रयोगकर्ता</h2>
+          <h2>{t('नयाँ प्रयोगकर्ता', 'New user')}</h2>
         </div>
         <form
           className="panel-body account-form"
@@ -844,7 +855,7 @@ export function UsersManager({
                 user: Object.fromEntries(new FormData(form)),
               });
               form.reset();
-              setMessage('नयाँ खाता सिर्जना भयो।');
+              setMessage(t('नयाँ खाता सिर्जना भयो।', 'New account created.'));
               router.refresh();
             } catch (e) {
               setError(e instanceof Error ? e.message : 'Please try again.');
@@ -854,15 +865,15 @@ export function UsersManager({
           }}
         >
           <label>
-            नाम
+            {t('नाम', 'Name')}
             <input name="name" required maxLength={100} />
           </label>
           <label>
-            इमेल
+            {t('इमेल', 'Email')}
             <input name="email" type="email" required spellCheck={false} autoComplete="off" />
           </label>
           <label>
-            भूमिका
+            {t('भूमिका', 'Role')}
             <select name="roleName">
               <option value="EDITOR">Editor</option>
               <option value="ADMIN">Admin</option>
@@ -870,7 +881,7 @@ export function UsersManager({
             </select>
           </label>
           <label>
-            नयाँ पासवर्ड (14–72 characters)
+            {t('नयाँ पासवर्ड (१४–७२ अक्षर)', 'New password (14–72 characters)')}
             <input
               name="password"
               type="password"
@@ -885,7 +896,7 @@ export function UsersManager({
             Admins can review, publish and manage settings; Super Admins can also manage accounts.
           </p>
           <button className="btn btn-primary btn-small" type="submit" disabled={pending}>
-            खाता सिर्जना गर्नुहोस्
+            {t('खाता सिर्जना गर्नुहोस्', 'Create account')}
           </button>
         </form>
       </section>
@@ -909,6 +920,7 @@ function UserRow({
     disabled: boolean;
   }) => void;
 }) {
+  const t = useT();
   const [value, setValue] = useState(user);
   return (
     <div className="admin-row">
@@ -958,6 +970,7 @@ function UserRow({
   );
 }
 export function AccountForm() {
+  const t = useT();
   const router = useRouter();
   const [pending, setPending] = useState(false),
     [error, setError] = useState('');
@@ -986,7 +999,7 @@ export function AccountForm() {
       }}
     >
       <label>
-        हालको पासवर्ड
+        {t('हालको पासवर्ड', 'Current password')}
         <input
           name="currentPassword"
           type="password"
@@ -996,7 +1009,7 @@ export function AccountForm() {
         />
       </label>
       <label>
-        नयाँ पासवर्ड (14–72 characters)
+        {t('नयाँ पासवर्ड (१४–७२ अक्षर)', 'New password (14–72 characters)')}
         <input
           name="password"
           type="password"
@@ -1009,12 +1022,13 @@ export function AccountForm() {
       <p style={{ fontSize: 12 }}>Changing your password signs out every active session.</p>
       <Feedback error={error} message="" />
       <button className="btn btn-primary btn-small" type="submit" disabled={pending}>
-        पासवर्ड परिवर्तन गर्नुहोस्
+        {t('पासवर्ड परिवर्तन गर्नुहोस्', 'Change password')}
       </button>
     </form>
   );
 }
 export function RetentionButton() {
+  const t = useT();
   const router = useRouter();
   const [message, setMessage] = useState('');
   return (
@@ -1037,7 +1051,7 @@ export function RetentionButton() {
           }
         }}
       >
-        Retention लागू गर्नुहोस्
+        {t('पुराना सन्देश हटाउनुहोस्', 'Apply retention now')}
       </button>
       <span role="status" style={{ fontSize: 11 }}>
         {message}
@@ -1046,6 +1060,7 @@ export function RetentionButton() {
   );
 }
 export function CategoryForm() {
+  const t = useT();
   const router = useRouter();
   const [error, setError] = useState(''),
     [message, setMessage] = useState('');
@@ -1060,7 +1075,7 @@ export function CategoryForm() {
             action: 'category',
             category: Object.fromEntries(new FormData(form)),
           });
-          setMessage('वर्ग सुरक्षित भयो।');
+          setMessage(t('वर्ग सुरक्षित भयो।', 'Category saved.'));
           form.reset();
           router.refresh();
         } catch (e) {
@@ -1073,7 +1088,7 @@ export function CategoryForm() {
         <input name="slug" required pattern="[a-z0-9-]+" />
       </label>
       <label>
-        नेपाली नाम
+        {t('नेपाली नाम', 'Nepali name')}
         <input name="nameNe" required />
       </label>
       <label>
@@ -1081,7 +1096,7 @@ export function CategoryForm() {
         <input name="nameEn" required />
       </label>
       <Feedback error={error} message={message} />
-      <button className="btn btn-primary btn-small">वर्ग सुरक्षित गर्नुहोस्</button>
+      <button className="btn btn-primary btn-small">{t('वर्ग सुरक्षित गर्नुहोस्', 'Save category')}</button>
     </form>
   );
 }

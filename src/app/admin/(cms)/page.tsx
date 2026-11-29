@@ -13,8 +13,11 @@ import {
 import { db } from '@/lib/db';
 import { requireUser, can } from '@/lib/auth';
 import { AdminDate, AdminHeading, Empty, State } from '@/components/admin-ui';
+import { adminT, getAdminLang } from '@/lib/admin-lang';
 export default async function Dashboard() {
   const user = await requireUser();
+  const t = await adminT();
+  const num = new Intl.NumberFormat((await getAdminLang()) === 'en' ? 'en' : 'ne-NP');
   const [published, drafts, scheduled, inquiries, media, recent, edits, events] = await Promise.all(
     [
       db.contentEntry.count({
@@ -60,34 +63,34 @@ export default async function Dashboard() {
   return (
     <>
       <AdminHeading
-        eyebrow="WORKSPACE OVERVIEW"
-        title="वेबसाइटको अवलोकन"
-        description={`स्वागत छ, ${user.name}। आजको सामग्री र गतिविधि यहाँ हेर्नुहोस्।`}
+        eyebrow={t('कार्यक्षेत्र अवलोकन', 'WORKSPACE OVERVIEW')}
+        title={t('वेबसाइटको अवलोकन', 'Website overview')}
+        description={t(`स्वागत छ, ${user.name}। आजको सामग्री र गतिविधि यहाँ हेर्नुहोस्।`, `Welcome, ${user.name}. Here is today’s content and activity.`)}
       >
         <Link href="/admin/content/new?kind=NEWS" className="btn btn-primary">
           <Plus size={16} />
-          नयाँ सामग्री
+          {t('नयाँ सामग्री', 'New content')}
         </Link>
       </AdminHeading>
       <div className="stats-grid">
         {[
           {
-            label: 'प्रकाशित समाचार र लेख',
+            label: t('प्रकाशित समाचार र लेख', 'Published news & articles'),
             value: published,
-            note: 'Published articles',
+            note: t('प्रकाशित', 'Live on the website'),
             icon: FileText,
           },
-          { label: 'मस्यौदा र समीक्षामा', value: drafts, note: 'Draft translations', icon: PenLine },
+          { label: t('मस्यौदा र समीक्षामा', 'Drafts & in review'), value: drafts, note: t('मस्यौदा अनुवादहरू', 'Draft translations'), icon: PenLine },
           {
-            label: 'प्रकाशनका लागि निर्धारित',
+            label: t('प्रकाशनका लागि निर्धारित', 'Scheduled'),
             value: scheduled,
-            note: 'Scheduled publications',
+            note: t('निर्धारित प्रकाशन', 'Scheduled publications'),
             icon: Clock3,
           },
           {
-            label: inquiries === null ? 'मिडिया फाइलहरू' : 'जवाफ दिन बाँकी सन्देश',
+            label: inquiries === null ? t('मिडिया फाइलहरू', 'Media files') : t('जवाफ दिन बाँकी सन्देश', 'Messages awaiting reply'),
             value: inquiries ?? media,
-            note: inquiries === null ? 'Media library' : 'Pending inquiries',
+            note: inquiries === null ? t('मिडिया लाइब्रेरी', 'Media library') : t('बाँकी सन्देश', 'Pending inquiries'),
             icon: inquiries === null ? ImagePlus : Inbox,
           },
         ].map((s) => (
@@ -96,15 +99,14 @@ export default async function Dashboard() {
               <span>{s.label}</span>
               <s.icon size={18} aria-hidden="true" />
             </div>
-            <strong>{new Intl.NumberFormat('ne-NP').format(s.value)}</strong>
+            <strong>{num.format(s.value)}</strong>
             <small>{s.note}</small>
           </div>
         ))}
       </div>
       <section className="admin-panel">
         <div className="panel-head">
-          <h2>छिटो कार्यहरू</h2>
-          <p>Quick actions</p>
+          <h2>{t('छिटो कार्यहरू', 'Quick actions')}</h2>
         </div>
         <div className="quick-actions">
           {[
@@ -139,9 +141,9 @@ export default async function Dashboard() {
               icon: CalendarDays,
             },
             {
-              href: '/admin/content?kind=PAGE',
-              label: 'गृहपृष्ठ र परिचय',
-              en: 'Manage pages',
+              href: '/admin/pages',
+              label: 'पृष्ठहरू सम्पादन',
+              en: 'Edit website pages',
               icon: FileText,
             },
           ].map((a) => (
@@ -149,10 +151,7 @@ export default async function Dashboard() {
               <span>
                 <a.icon size={18} aria-hidden="true" />
               </span>
-              <span>
-                {a.label}
-                <small>{a.en}</small>
-              </span>
+              <span>{t(a.label, a.en)}</span>
             </Link>
           ))}
         </div>
@@ -161,41 +160,40 @@ export default async function Dashboard() {
         <div>
           <section className="admin-panel">
             <div className="panel-head">
-              <h2>पछिल्ला सामग्री</h2>
+              <h2>{t('पछिल्ला सामग्री', 'Recent content')}</h2>
               <Link href="/admin/content">
-                सबै हेर्नुहोस्
+                {t('सबै हेर्नुहोस्', 'View all')}
                 <ArrowUpRight size={13} />
               </Link>
             </div>
             {recent.length ? (
               <div className="admin-list">
                 {recent.map((e) => {
-                  const t = e.translations.find((t) => t.locale === 'ne') || e.translations[0];
+                  const tr = e.translations.find((x) => x.locale === 'ne') || e.translations[0];
                   return (
                     <Link href={`/admin/content/${e.id}`} className="admin-row" key={e.id}>
                       <div>
-                        <h3>{t?.title || 'Untitled'}</h3>
+                        <h3>{tr?.title || t('शीर्षकविहीन', 'Untitled')}</h3>
                         <p>
                           {e.kind} · <AdminDate value={e.updatedAt} />
                         </p>
                       </div>
-                      <State state={t?.state || 'DRAFT'} />
+                      <State state={tr?.state || 'DRAFT'} />
                     </Link>
                   );
                 })}
               </div>
             ) : (
               <Empty
-                title="पहिलो सामग्रीबाट सुरु गर्नुहोस्।"
-                description="तपाईंका मस्यौदा, समीक्षा र प्रकाशित सामग्री यहाँ देखिनेछन्।"
+                title={t('पहिलो सामग्रीबाट सुरु गर्नुहोस्।', 'Start with your first piece of content.')}
+                description={t('तपाईंका मस्यौदा, समीक्षा र प्रकाशित सामग्री यहाँ देखिनेछन्।', 'Your drafts, reviews and published content will appear here.')}
                 href="/admin/content/new?kind=NEWS"
               />
             )}
           </section>
           <section className="admin-panel">
             <div className="panel-head">
-              <h2>पछिल्ला सम्पादनहरू</h2>
-              <span style={{ fontSize: 10, color: 'var(--muted)' }}>Revision history</span>
+              <h2>{t('पछिल्ला सम्पादनहरू', 'Recent edits')}</h2>
             </div>
             {edits.length ? (
               edits.map((r) => (
@@ -211,8 +209,8 @@ export default async function Dashboard() {
               ))
             ) : (
               <Empty
-                title="अहिले कुनै सम्पादन छैन।"
-                description="सुरक्षित गरिएको प्रत्येक संस्करणको अभिलेख राखिन्छ।"
+                title={t('अहिले कुनै सम्पादन छैन।', 'No edits yet.')}
+                description={t('सुरक्षित गरिएको प्रत्येक संस्करणको अभिलेख राखिन्छ।', 'Every saved version is recorded.')}
               />
             )}
           </section>
@@ -220,21 +218,21 @@ export default async function Dashboard() {
         <div>
           <section className="admin-panel">
             <div className="panel-head">
-              <h2>प्रकाशन प्रक्रिया</h2>
+              <h2>{t('प्रकाशन प्रक्रिया', 'Publishing workflow')}</h2>
             </div>
             <div className="review-guide">
               {[
                 {
-                  title: 'लेख्नुहोस् र सुरक्षित गर्नुहोस्',
-                  text: 'नेपाली र अंग्रेजीको छुट्टाछुट्टै मस्यौदा तयार गर्नुहोस्।',
+                  title: t('लेख्नुहोस् र सुरक्षित गर्नुहोस्', 'Write and save'),
+                  text: t('नेपाली र अंग्रेजीको छुट्टाछुट्टै मस्यौदा तयार गर्नुहोस्।', 'Prepare separate Nepali and English drafts.'),
                 },
                 {
-                  title: 'प्रमाण र समीक्षा',
-                  text: 'तथ्य, तस्बिरको अनुमति र भाषा जाँच गरी स्वीकृति लिनुहोस्।',
+                  title: t('प्रमाण र समीक्षा', 'Verify and review'),
+                  text: t('तथ्य, तस्बिरको अनुमति र भाषा जाँच गरी स्वीकृति लिनुहोस्।', 'Check facts, photo permission and language, then get approval.'),
                 },
                 {
-                  title: 'स्वीकृत भएपछि प्रकाशन',
-                  text: 'अधिकृत प्रकाशकले मात्र सामग्री वेबसाइटमा प्रकाशित गर्न सक्छन्।',
+                  title: t('स्वीकृत भएपछि प्रकाशन', 'Publish once approved'),
+                  text: t('अधिकृत प्रकाशकले मात्र सामग्री वेबसाइटमा प्रकाशित गर्न सक्छन्।', 'Only authorised publishers can put content on the website.'),
                 },
               ].map((s, i) => (
                 <div key={s.title}>
@@ -249,7 +247,7 @@ export default async function Dashboard() {
           </section>
           <section className="admin-panel">
             <div className="panel-head">
-              <h2>आगामी कार्यक्रम</h2>
+              <h2>{t('आगामी कार्यक्रम', 'Upcoming events')}</h2>
               <CalendarDays size={16} aria-hidden="true" />
             </div>
             {events.length ? (
@@ -263,20 +261,20 @@ export default async function Dashboard() {
                 </Link>
               ))
             ) : (
-              <Empty title="आगामी कार्यक्रम छैन।" description="प्रकाशित आगामी कार्यक्रम यहाँ देखिन्छन्।" />
+              <Empty title={t('आगामी कार्यक्रम छैन।', 'No upcoming events.')} description={t('प्रकाशित आगामी कार्यक्रम यहाँ देखिन्छन्।', 'Published upcoming events appear here.')} />
             )}
           </section>
           <section className="admin-panel">
             <div className="panel-head">
-              <h2>मिडिया लाइब्रेरी</h2>
+              <h2>{t('मिडिया लाइब्रेरी', 'Media library')}</h2>
               <Link href="/admin/media">
-                खोल्नुहोस्
+                {t('खोल्नुहोस्', 'Open')}
                 <ArrowUpRight size={13} />
               </Link>
             </div>
             <div className="panel-body">
               <p style={{ fontSize: 12 }}>
-                {new Intl.NumberFormat('ne-NP').format(media)} सुरक्षित तस्बिरहरू
+                {num.format(media)} {t('सुरक्षित तस्बिरहरू', 'stored photos')}
               </p>
             </div>
           </section>

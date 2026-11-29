@@ -1,6 +1,8 @@
+'use client';
 import Link from 'next/link';
 import { ArrowUpRight, FileText } from 'lucide-react';
-import { stateNames } from '@/lib/config';
+import { stateNames, stateNamesEn } from '@/lib/config';
+import { useAdminLang, useT } from './admin-lang';
 export function AdminHeading({
   eyebrow,
   title,
@@ -24,27 +26,33 @@ export function AdminHeading({
   );
 }
 export function State({ state }: { state: string }) {
-  return <span className={`state state-${state}`}>{stateNames[state] || state}</span>;
+  const lang = useAdminLang();
+  return (
+    <span className={`state state-${state}`}>
+      {(lang === 'en' ? stateNamesEn : stateNames)[state] || state}
+    </span>
+  );
 }
 export function Empty({
-  title = 'अहिले कुनै सामग्री छैन।',
-  description = 'नयाँ सामग्री सिर्जना गरेपछि यहाँ देखिनेछ।',
+  title,
+  description,
   href,
-  label = 'सामग्री थप्नुहोस्',
+  label,
 }: {
   title?: string;
   description?: string;
   href?: string;
   label?: string;
 }) {
+  const t = useT();
   return (
     <div className="admin-empty">
       <FileText size={25} aria-hidden="true" />
-      <h3>{title}</h3>
-      <p>{description}</p>
+      <h3>{title ?? t('अहिले कुनै सामग्री छैन।', 'Nothing here yet.')}</h3>
+      <p>{description ?? t('नयाँ सामग्री सिर्जना गरेपछि यहाँ देखिनेछ।', 'New content will appear here once created.')}</p>
       {href && (
         <Link className="text-button" href={href}>
-          {label}
+          {label ?? t('सामग्री थप्नुहोस्', 'Add content')}
           <ArrowUpRight size={14} />
         </Link>
       )}

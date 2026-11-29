@@ -9,6 +9,7 @@ import './globals.css';
 import './identity-theme.css';
 import './civic.css';
 import './cms.css';
+import './builder.css';
 export const metadata: Metadata = {
   other: { 'page-type': 'service', 'site-kind': 'other' },
   title: { default: 'प्रमेश्वर प्रसाद साह', template: '%s | Prameshwar Prasad Sah' },

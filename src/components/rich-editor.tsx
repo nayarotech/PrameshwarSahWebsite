@@ -47,7 +47,7 @@ export function RichEditor({
   if (!editor)
     return (
       <div className="tiptap" aria-busy="true">
-        सम्पादक खोल्दै…
+        Loading editor…
       </div>
     );
   const buttons = [

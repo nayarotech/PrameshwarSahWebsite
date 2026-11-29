@@ -69,3 +69,11 @@ export const stateNames: Record<string, string> = {
   PUBLISHED: 'प्रकाशित',
   ARCHIVED: 'अभिलेखित',
 };
+export const stateNamesEn: Record<string, string> = {
+  DRAFT: 'Draft',
+  NEEDS_VERIFICATION: 'Needs verification',
+  IN_REVIEW: 'In review',
+  APPROVED: 'Approved',
+  PUBLISHED: 'Published',
+  ARCHIVED: 'Archived',
+};

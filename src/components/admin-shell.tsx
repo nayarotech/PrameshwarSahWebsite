@@ -16,11 +16,14 @@ import {
   Menu,
   X,
   UserRound,
+  PanelsTopLeft,
 } from 'lucide-react';
+import { AdminLangToggle, useT } from './admin-lang';
 type User = { name: string; roleName: string; permissions: string[] };
 type Identity = { nameNe: string; nameEn: string; logoId: string };
 const items = [
   { href: '/admin', label: 'अवलोकन', en: 'Overview', icon: LayoutDashboard },
+  { href: '/admin/pages', label: 'पृष्ठ सम्पादक', en: 'Page builder', icon: PanelsTopLeft },
   { href: '/admin/content', label: 'सामग्री व्यवस्थापन', en: 'Content', icon: Files },
   { href: '/admin/media', label: 'मिडिया लाइब्रेरी', en: 'Media', icon: Images },
   {
@@ -62,6 +65,7 @@ export function AdminShell({
   identity: Identity;
   children: React.ReactNode;
 }) {
+  const t = useT();
   const path = usePathname(),
     router = useRouter(),
     dialog = useRef<HTMLDialogElement>(null),
@@ -74,7 +78,7 @@ export function AdminShell({
     <>
       <div className="admin-brand">
         <Link href="/admin">Website CMS</Link>
-        <p>वेबसाइट व्यवस्थापन</p>
+        <p>{t('वेबसाइट व्यवस्थापन', 'Website management')}</p>
       </div>
       <div className="workspace-badge">
         <img
@@ -86,10 +90,10 @@ export function AdminShell({
         />
         <span>
           {identity.nameNe}
-          <small>आधिकारिक वेबसाइट</small>
+          <small>{t('आधिकारिक वेबसाइट', 'Official website')}</small>
         </span>
       </div>
-      <span className="admin-nav-label">Workspace</span>
+      <span className="admin-nav-label">{t('कार्यक्षेत्र', 'Workspace')}</span>
       <nav aria-label="प्रशासन नेभिगेसन / Admin navigation">
         {items
           .filter((i) => !i.permission || user.permissions.includes(i.permission))
@@ -105,7 +109,7 @@ export function AdminShell({
               }
             >
               <i.icon size={17} aria-hidden="true" />
-              <span>{i.label}</span>
+              <span>{t(i.label, i.en)}</span>
             </Link>
           ))}
       </nav>
@@ -119,7 +123,7 @@ export function AdminShell({
             <small>{user.roleName.replaceAll('_', ' ')}</small>
           </span>
           <button
-            aria-label="Sign out / बाहिरिनुहोस्"
+            aria-label={t('बाहिरिनुहोस्', 'Sign out')}
             onClick={async () => {
               await fetch('/api/auth/logout', {
                 method: 'POST',
@@ -139,7 +143,7 @@ export function AdminShell({
   return (
     <div className="admin-site">
       <a className="skip-link" href="#admin-main">
-        मुख्य सामग्रीमा जानुहोस्
+        {t('मुख्य सामग्रीमा जानुहोस्', 'Skip to main content')}
       </a>
       <aside className="admin-sidebar">{sidebar}</aside>
       <dialog
@@ -171,14 +175,21 @@ export function AdminShell({
             <Menu size={19} />
           </button>
           <span>
-            वेबसाइट व्यवस्थापन <span aria-hidden="true">/</span>{' '}
-            {items.find((i) => (i.href === '/admin' ? path === '/admin' : path.startsWith(i.href)))
-              ?.en || 'Editor'}
+            {t('वेबसाइट व्यवस्थापन', 'Website management')} <span aria-hidden="true">/</span>{' '}
+            {(() => {
+              const current = items.find((i) =>
+                i.href === '/admin' ? path === '/admin' : path.startsWith(i.href),
+              );
+              return current ? t(current.label, current.en) : t('सम्पादक', 'Editor');
+            })()}
           </span>
-          <Link href="/ne" target="_blank">
-            वेबसाइट हेर्नुहोस्
-            <ExternalLink size={13} />
-          </Link>
+          <div className="admin-topbar-actions">
+            <AdminLangToggle />
+            <Link href="/ne" target="_blank">
+              {t('वेबसाइट हेर्नुहोस्', 'View website')}
+              <ExternalLink size={13} />
+            </Link>
+          </div>
         </header>
         <main className="admin-content" id="admin-main">
           {children}

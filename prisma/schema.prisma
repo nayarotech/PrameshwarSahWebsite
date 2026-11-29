@@ -329,3 +329,13 @@ model RateLimit {
   expiresAt DateTime
   @@index([expiresAt])
 }
+// Page builder: each public page is an ordered list of bilingual sections.
+// `draft` is what editors work on; `published` is what visitors see (null = built-in default layout).
+model PageLayout {
+  key String @id
+  draft String
+  published String?
+  publishedAt DateTime?
+  updatedById String?
+  updatedAt DateTime @updatedAt
+}

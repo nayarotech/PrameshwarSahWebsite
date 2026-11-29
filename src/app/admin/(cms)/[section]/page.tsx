@@ -15,6 +15,7 @@ import {
   SettingsForm,
   UsersManager,
 } from '@/components/admin-forms';
+import { adminT } from '@/lib/admin-lang';
 export default async function AdminSection({
   params,
   searchParams,
@@ -24,7 +25,8 @@ export default async function AdminSection({
 }) {
   const { section } = await params,
     query = await searchParams,
-    user = await requireUser();
+    user = await requireUser(),
+    t = await adminT();
   function allowed(permission: string) {
     if (!can(user, permission)) notFound();
   }
@@ -80,13 +82,13 @@ export default async function AdminSection({
       db.category.findMany(),
     ]);
     const kindLabels: Record<string, string> = {
-      NEWS: 'समाचार',
-      ARTICLE: 'लेख',
-      SOCIAL: 'सामाजिक कार्य',
-      INITIATIVE: 'पहलहरू',
-      EVENT: 'कार्यक्रम',
-      GALLERY: 'ग्यालरी',
-      PAGE: 'पृष्ठहरू',
+      NEWS: t('समाचार', 'News'),
+      ARTICLE: t('लेख', 'Article'),
+      SOCIAL: t('सामाजिक कार्य', 'Social work'),
+      INITIATIVE: t('पहलहरू', 'Initiative'),
+      EVENT: t('कार्यक्रम', 'Event'),
+      GALLERY: t('ग्यालरी', 'Gallery'),
+      PAGE: t('पृष्ठहरू', 'Page'),
     };
     const pageHref = (value: number) => {
       const p = new URLSearchParams(
@@ -98,18 +100,18 @@ export default async function AdminSection({
     return (
       <>
         <AdminHeading
-          eyebrow="CONTENT LIBRARY"
-          title="सामग्री व्यवस्थापन"
-          description="लेख, गतिविधि र पृष्ठका दुवै भाषा यहाँ व्यवस्थापन गर्नुहोस्।"
+          eyebrow={t('सामग्री पुस्तकालय', 'CONTENT LIBRARY')}
+          title={t('सामग्री व्यवस्थापन', 'Content')}
+          description={t('लेख, गतिविधि र पृष्ठका दुवै भाषा यहाँ व्यवस्थापन गर्नुहोस्।', 'Manage articles, activities and pages in both languages.')}
         >
           <Link href={`/admin/content/new?kind=${kind || 'NEWS'}`} className="btn btn-primary">
             <Plus size={15} />
-            नयाँ {kindLabels[kind || 'NEWS']}
+            {t('नयाँ', 'New')} {kindLabels[kind || 'NEWS']}
           </Link>
         </AdminHeading>
         <nav className="admin-subnav" aria-label="Content types">
           <Link href="/admin/content" aria-current={!kind ? 'page' : undefined}>
-            सबै सामग्री
+            {t('सबै सामग्री', 'All content')}
           </Link>
           {kinds.map((k) => (
             <Link
@@ -126,40 +128,40 @@ export default async function AdminSection({
             name="q"
             aria-label="Search content"
             defaultValue={query.q}
-            placeholder="शीर्षकबाट खोज्नुहोस्…"
+            placeholder={t('शीर्षकबाट खोज्नुहोस्…', 'Search by title…')}
           />
           {kind && <input type="hidden" name="kind" value={kind} />}
           <select name="state" defaultValue={query.state || ''} aria-label="Editorial status">
-            <option value="">सबै अवस्था</option>
+            <option value="">{t('सबै अवस्था', 'All statuses')}</option>
             {states.map((s) => (
               <option key={s} value={s}>
                 {s.replaceAll('_', ' ')}
               </option>
             ))}
           </select>
-          <button className="btn btn-secondary btn-small">खोज्नुहोस्</button>
+          <button className="btn btn-secondary btn-small">{t('खोज्नुहोस्', 'Search')}</button>
         </form>
         <div className="admin-panel">
           <div className="content-list-row content-list-header">
-            <span>शीर्षक / Title · {total}</span>
-            <span>अवस्था</span>
-            <span>अद्यावधिक</span>
+            <span>{t('शीर्षक', 'Title')} · {total}</span>
+            <span>{t('अवस्था', 'Status')}</span>
+            <span>{t('अद्यावधिक', 'Updated')}</span>
             <span />
           </div>
           {entries.length ? (
             entries.map((e) => {
-              const t = e.translations.find((t) => t.locale === 'ne') || e.translations[0];
+              const tr = e.translations.find((x) => x.locale === 'ne') || e.translations[0];
               return (
                 <Link href={`/admin/content/${e.id}`} className="content-list-row" key={e.id}>
                   <div>
-                    <h3>{t?.title}</h3>
+                    <h3>{tr?.title}</h3>
                     <p>
                       {kindLabels[e.kind]} ·{' '}
                       {e.translations.map((t) => t.locale.toUpperCase()).join(' / ')}
-                      {e.translations.some((t) => t.publishedSnapshot) ? ' · Live publication' : ''}
+                      {e.translations.some((x) => x.publishedSnapshot) ? ` · ${t('प्रकाशित', 'Live')}` : ''}
                     </p>
                   </div>
-                  <State state={t?.state || 'DRAFT'} />
+                  <State state={tr?.state || 'DRAFT'} />
                   <AdminDate value={e.updatedAt} />
                   <ArrowUpRight size={16} />
                 </Link>
@@ -173,7 +175,7 @@ export default async function AdminSection({
           <nav className="pagination" aria-label="Content pagination">
             {page > 1 && (
               <Link className="btn btn-secondary btn-small" href={pageHref(page - 1)}>
-                अघिल्लो
+                {t('अघिल्लो', 'Previous')}
               </Link>
             )}
             <span>
@@ -181,7 +183,7 @@ export default async function AdminSection({
             </span>
             {page * pageSize < total && (
               <Link className="btn btn-secondary btn-small" href={pageHref(page + 1)}>
-                अर्को
+                {t('अर्को', 'Next')}
               </Link>
             )}
           </nav>
@@ -189,7 +191,7 @@ export default async function AdminSection({
         {can(user, 'content:publish') && (
           <details className="admin-panel">
             <summary className="panel-head" style={{ cursor: 'pointer' }}>
-              वर्ग व्यवस्थापन / Categories
+              {t('वर्ग व्यवस्थापन', 'Categories')}
             </summary>
             <div className="panel-body">
               <p style={{ fontSize: 12 }}>
@@ -220,9 +222,9 @@ export default async function AdminSection({
     return (
       <>
         <AdminHeading
-          eyebrow="MEDIA LIBRARY"
-          title="तस्बिर र मिडिया"
-          description="स्वीकृत तस्बिरहरू, विवरण, श्रेय र सार्वजनिक प्रयोगको अनुमति।"
+          eyebrow={t('मिडिया लाइब्रेरी', 'MEDIA LIBRARY')}
+          title={t('तस्बिर र मिडिया', 'Photos & media')}
+          description={t('स्वीकृत तस्बिरहरू, विवरण, श्रेय र सार्वजनिक प्रयोगको अनुमति।', 'Approved photos, descriptions, credits and public-use permission.')}
         />
         <MediaManager
           media={media.map((m) => ({ ...m, usage: m._count.covers + m._count.galleryItems }))}
@@ -245,9 +247,9 @@ export default async function AdminSection({
     return (
       <>
         <AdminHeading
-          eyebrow="WEBSITE SETTINGS"
-          title="वेबसाइट सेटिङ"
-          description="पहिचान, गृहपृष्ठ, सम्पर्क र नेभिगेसन व्यवस्थापन।"
+          eyebrow={t('वेबसाइट सेटिङ', 'WEBSITE SETTINGS')}
+          title={t('वेबसाइट सेटिङ', 'Website settings')}
+          description={t('पहिचान, गृहपृष्ठ, सम्पर्क र नेभिगेसन व्यवस्थापन।', 'Identity, homepage, contact details and navigation.')}
         />
         <SettingsForm
           initial={{ ...defaultSettings, ...JSON.parse(settings.draft) }}
@@ -294,13 +296,13 @@ export default async function AdminSection({
     return (
       <>
         <AdminHeading
-          eyebrow="PRIVATE INQUIRY INBOX"
-          title="सार्वजनिक सन्देशहरू"
-          description="सम्पर्क फारमबाट आएका सन्देशहरू। विवरण अधिकृत प्रयोगकर्ताका लागि मात्र।"
+          eyebrow={t('निजी सन्देश इनबक्स', 'PRIVATE INQUIRY INBOX')}
+          title={t('सार्वजनिक सन्देशहरू', 'Messages')}
+          description={t('सम्पर्क फारमबाट आएका सन्देशहरू। विवरण अधिकृत प्रयोगकर्ताका लागि मात्र।', 'Messages from the contact form. Visible to authorised users only.')}
         >
           <a className="btn btn-secondary" href="/api/admin/export">
             <Download size={14} />
-            सुरक्षित CSV export
+            {t('सुरक्षित CSV निर्यात', 'Secure CSV export')}
           </a>
         </AdminHeading>
         <form className="admin-search">
@@ -308,15 +310,15 @@ export default async function AdminSection({
             name="q"
             defaultValue={query.q}
             aria-label="Search inquiries"
-            placeholder="नाम, इमेल वा सन्देश खोज्नुहोस्…"
+            placeholder={t('नाम, इमेल वा सन्देश खोज्नुहोस्…', 'Search name, email or message…')}
           />
           <select name="status" defaultValue={status || ''} aria-label="Inquiry status">
-            <option value="">सबै अवस्था</option>
-            <option value="NEW">नयाँ</option>
-            <option value="IN_PROGRESS">प्रक्रियामा</option>
-            <option value="RESOLVED">समाधान</option>
+            <option value="">{t('सबै अवस्था', 'All statuses')}</option>
+            <option value="NEW">{t('नयाँ', 'New')}</option>
+            <option value="IN_PROGRESS">{t('प्रक्रियामा', 'In progress')}</option>
+            <option value="RESOLVED">{t('समाधान', 'Resolved')}</option>
           </select>
-          <button className="btn btn-secondary btn-small">खोज्नुहोस्</button>
+          <button className="btn btn-secondary btn-small">{t('खोज्नुहोस्', 'Search')}</button>
         </form>
         <div className="admin-actions" style={{ marginBottom: 24 }}>
           <RetentionButton />
@@ -330,8 +332,8 @@ export default async function AdminSection({
         ) : (
           <div className="admin-panel">
             <Empty
-              title="अहिले कुनै सन्देश छैन।"
-              description="वेबसाइटको सम्पर्क फारमबाट प्राप्त सन्देश यहाँ देखिनेछन्।"
+              title={t('अहिले कुनै सन्देश छैन।', 'No messages yet.')}
+              description={t('वेबसाइटको सम्पर्क फारमबाट प्राप्त सन्देश यहाँ देखिनेछन्।', 'Messages sent through the website’s contact form will appear here.')}
             />
           </div>
         )}
@@ -342,7 +344,7 @@ export default async function AdminSection({
                 href={`/admin/inquiries?page=${page - 1}&q=${encodeURIComponent(query.q || '')}&status=${status || ''}`}
                 className="btn btn-secondary btn-small"
               >
-                अघिल्लो
+                {t('अघिल्लो', 'Previous')}
               </Link>
             )}
             <span>
@@ -353,7 +355,7 @@ export default async function AdminSection({
                 href={`/admin/inquiries?page=${page + 1}&q=${encodeURIComponent(query.q || '')}&status=${status || ''}`}
                 className="btn btn-secondary btn-small"
               >
-                अर्को
+                {t('अर्को', 'Next')}
               </Link>
             )}
           </nav>
@@ -370,9 +372,9 @@ export default async function AdminSection({
     return (
       <>
         <AdminHeading
-          eyebrow="ACCESS & PERMISSIONS"
-          title="प्रयोगकर्ता व्यवस्थापन"
-          description="Super Admin, Admin र Editor का छुट्टाछुट्टै अधिकार।"
+          eyebrow={t('पहुँच र अनुमति', 'ACCESS & PERMISSIONS')}
+          title={t('प्रयोगकर्ता व्यवस्थापन', 'Users')}
+          description={t('Super Admin, Admin र Editor का छुट्टाछुट्टै अधिकार।', 'Separate permissions for Super Admin, Admin and Editor.')}
         />
         <UsersManager users={users} currentId={user.id} />
       </>
@@ -393,9 +395,9 @@ export default async function AdminSection({
     return (
       <>
         <AdminHeading
-          eyebrow="AUDIT TRAIL"
-          title="गतिविधि अभिलेख"
-          description="खाता पहुँच, प्रकाशन र व्यवस्थापन कार्यको सुरक्षित अभिलेख।"
+          eyebrow={t('गतिविधि अभिलेख', 'AUDIT TRAIL')}
+          title={t('गतिविधि अभिलेख', 'Audit history')}
+          description={t('खाता पहुँच, प्रकाशन र व्यवस्थापन कार्यको सुरक्षित अभिलेख।', 'A secure record of sign-ins, publishing and administration.')}
         />
         <section className="admin-panel">
           {history.length ? (
@@ -404,14 +406,14 @@ export default async function AdminSection({
                 <div>
                   <h3>{h.action.replaceAll('_', ' ')}</h3>
                   <p>
-                    {h.user?.name || 'System'} · {h.target} {h.detail && `· ${h.detail}`}
+                    {h.user?.name || t('प्रणाली', 'System')} · {h.target} {h.detail && `· ${h.detail}`}
                   </p>
                 </div>
                 <AdminDate value={h.createdAt} />
               </div>
             ))
           ) : (
-            <Empty title="अहिले कुनै गतिविधि छैन।" />
+            <Empty title={t('अहिले कुनै गतिविधि छैन।', 'No activity yet.')} />
           )}
         </section>
         {total > 50 && (
@@ -428,13 +430,13 @@ export default async function AdminSection({
     return (
       <>
         <AdminHeading
-          eyebrow="MY ACCOUNT"
-          title="मेरो खाता"
+          eyebrow={t('मेरो खाता', 'MY ACCOUNT')}
+          title={t('मेरो खाता', 'My account')}
           description={`${user.name} · ${user.email}`}
         />
         <section className="admin-panel">
           <div className="panel-head">
-            <h2>पासवर्ड परिवर्तन</h2>
+            <h2>{t('पासवर्ड परिवर्तन', 'Change password')}</h2>
           </div>
           <div className="panel-body">
             <AccountForm />

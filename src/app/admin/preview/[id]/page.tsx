@@ -21,8 +21,8 @@ export default async function Preview({
   return (
     <main>
       <div className="draft-preview-banner">
-        <span>निजी पूर्वावलोकन / Private draft preview · {locale.toUpperCase()}</span>
-        <Link href={`/admin/content/${id}`}>← सम्पादकमा फर्कनुहोस्</Link>
+        <span>Private draft preview · {locale.toUpperCase()}</span>
+        <Link href={`/admin/content/${id}`}>← Back to editor</Link>
       </div>
       <article className="wrap preview-article" lang={locale}>
         <h1>{p.title}</h1>

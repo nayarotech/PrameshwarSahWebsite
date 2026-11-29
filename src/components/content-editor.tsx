@@ -5,8 +5,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Eye, Save } from 'lucide-react';
 import type { ContentKind, Media } from '@prisma/client';
 import type { FullEntry } from '@/lib/content';
-import { Locale, stateNames, pageDefinitions } from '@/lib/config';
+import { Locale, stateNames, stateNamesEn, pageDefinitions } from '@/lib/config';
 import { AdminHeading, State } from './admin-ui';
+import { useT } from './admin-lang';
 import { RichEditor } from './rich-editor';
 type Timeline = {
   year: string;
@@ -117,6 +118,7 @@ export function ContentEditor({
   }[];
   entries: { id: string; title: string }[];
 }) {
+  const tx = useT();
   const router = useRouter();
   const [id, setId] = useState(initial?.id),
     [data, setData] = useState<Data>(() => fromEntry(initial, 'ne')),
@@ -147,12 +149,12 @@ export function ContentEditor({
     setData((old) => ({ ...old, [key]: value }));
     setDirty(true);
     setError('');
-    setMessage('सुरक्षित नगरिएको परिवर्तन');
+    setMessage(tx('सुरक्षित नगरिएको परिवर्तन', 'Unsaved changes'));
   }
   const save = useCallback(async (): Promise<{ id: string; version: number } | null> => {
     if (busy.current) return null;
     if (!data.title.trim() || !data.slug.trim()) {
-      setMessage('शीर्षक र slug आवश्यक छ');
+      setMessage(tx('शीर्षक र slug आवश्यक छ', 'A title and slug are required'));
       return null;
     }
     const savedGeneration = generation.current;
@@ -196,13 +198,13 @@ export function ContentEditor({
       }
       if (generation.current === savedGeneration) {
         setDirty(false);
-        setMessage('मस्यौदा सुरक्षित भयो');
+        setMessage(tx('मस्यौदा सुरक्षित भयो', 'Draft saved'));
       }
       if (!id) window.history.replaceState(null, '', `/admin/content/${result.id}`);
       return result;
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Save failed.');
-      setMessage('सुरक्षित भएन');
+      setMessage(tx('सुरक्षित भएन', 'Not saved'));
       return null;
     } finally {
       busy.current = false;
@@ -304,8 +306,8 @@ export function ContentEditor({
       setStates((old) => ({ ...old, [locale]: result.state }));
       setMessage(
         action === 'schedule'
-          ? 'प्रकाशन समय निर्धारित भयो'
-          : `${stateNames[result.state]} — सुरक्षित भयो`,
+          ? tx('प्रकाशन समय निर्धारित भयो', 'Publication scheduled')
+          : tx(`${stateNames[result.state]} — सुरक्षित भयो`, `${stateNamesEn[result.state]} — saved`),
       );
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Please try again.');
@@ -326,9 +328,9 @@ export function ContentEditor({
   return (
     <>
       <AdminHeading
-        eyebrow={`${kind} / CONTENT EDITOR`}
-        title={id ? 'सामग्री सम्पादन' : 'नयाँ सामग्री'}
-        description="नेपाली र अंग्रेजीका छुट्टाछुट्टै मस्यौदा र प्रकाशन।"
+        eyebrow={`${kind} / ${tx('सामग्री सम्पादक', 'CONTENT EDITOR')}`}
+        title={id ? tx('सामग्री सम्पादन', 'Edit content') : tx('नयाँ सामग्री', 'New content')}
+        description={tx('नेपाली र अंग्रेजीका छुट्टाछुट्टै मस्यौदा र प्रकाशन।', 'Separate drafts and publishing for Nepali and English.')}
       >
         <button
           className="btn btn-secondary"
@@ -336,7 +338,7 @@ export function ContentEditor({
           onClick={() => void save()}
         >
           <Save size={15} />
-          {saving ? 'सुरक्षित गर्दै…' : 'मस्यौदा सुरक्षित'}
+          {saving ? tx('सुरक्षित गर्दै…', 'Saving…') : tx('मस्यौदा सुरक्षित', 'Save draft')}
         </button>
         {id && (
           <Link
@@ -345,7 +347,7 @@ export function ContentEditor({
             href={`/admin/preview/${id}?locale=${locale}`}
           >
             <Eye size={15} />
-            पूर्वावलोकन
+            {tx('पूर्वावलोकन', 'Preview')}
           </Link>
         )}
       </AdminHeading>
@@ -357,7 +359,7 @@ export function ContentEditor({
           English
         </button>
         <span className="autosave-status" role="status">
-          {saving ? 'सुरक्षित गर्दै…' : message || 'परिवर्तन स्वतः सुरक्षित हुन्छ'}
+          {saving ? tx('सुरक्षित गर्दै…', 'Saving…') : message || tx('परिवर्तन स्वतः सुरक्षित हुन्छ', 'Changes save automatically')}
         </span>
       </div>
       {error && (
@@ -369,7 +371,7 @@ export function ContentEditor({
         <div className="editor-main">
           <div className="admin-panel">
             <label className="editor-title-label">
-              <span>शीर्षक / Title</span>
+              <span>{tx('शीर्षक', 'Title')}</span>
               <input
                 className="editor-title"
                 aria-label="Title"
@@ -397,7 +399,7 @@ export function ContentEditor({
               />
             </label>
             <label className="editor-summary-label">
-              <span>छोटो विवरण / Summary</span>
+              <span>{tx('छोटो विवरण', 'Summary')}</span>
               <textarea
                 className="editor-summary"
                 value={data.summary}
@@ -415,7 +417,7 @@ export function ContentEditor({
           </div>
           <section className="admin-panel">
             <div className="panel-head">
-              <h2>विवरण र SEO</h2>
+              <h2>{tx('विवरण र SEO', 'Details & SEO')}</h2>
             </div>
             <div className="panel-body meta-fields">
               {field('slug', 'URL slug')}
@@ -429,41 +431,41 @@ export function ContentEditor({
                   rows={3}
                 />
               </label>
-              {field('tags', 'ट्याग / Tags (comma separated)')}
+              {field('tags', tx('ट्याग (अल्पविरामले छुट्याउनुहोस्)', 'Tags (comma separated)'))}
               {['NEWS', 'ARTICLE', 'SOCIAL'].includes(kind) && (
                 <>
                   <label>
-                    प्रकाशनको प्रकार / Attribution
+                    {tx('प्रकाशनको प्रकार', 'Attribution')}
                     <select
                       value={data.sourceType}
                       onChange={(e) => change('sourceType', e.target.value)}
                     >
-                      <option value="OFFICIAL">आधिकारिक प्रकाशन / Official</option>
-                      <option value="COVERAGE">बाह्य समाचार सन्दर्भ / Third-party coverage</option>
+                      <option value="OFFICIAL">{tx('आधिकारिक प्रकाशन', 'Official')}</option>
+                      <option value="COVERAGE">{tx('बाह्य समाचार सन्दर्भ', 'Third-party coverage')}</option>
                     </select>
                   </label>
-                  {data.sourceType === 'COVERAGE' && field('sourceUrl', 'मूल समाचारको URL', 'url')}
+                  {data.sourceType === 'COVERAGE' && field('sourceUrl', tx('मूल समाचारको URL', 'Original article URL'), 'url')}
                 </>
               )}
               {['INITIATIVE', 'EVENT', 'GALLERY'].includes(kind) && (
                 <>
-                  {field('location', 'स्थान / Location')}
+                  {field('location', tx('स्थान', 'Location'))}
                   {kind !== 'GALLERY' && (
                     <label>
-                      अवस्था / Status
+                      {tx('अवस्था', 'Status')}
                       <select
                         value={data.status}
                         onChange={(e) => change('status', e.target.value)}
                       >
                         {(kind === 'INITIATIVE'
                           ? [
-                              ['PROPOSED', 'प्रस्तावित / Proposed'],
-                              ['ONGOING', 'जारी / Ongoing'],
-                              ['COMPLETED', 'सम्पन्न / Completed'],
+                              ['PROPOSED', tx('प्रस्तावित', 'Proposed')],
+                              ['ONGOING', tx('जारी', 'Ongoing')],
+                              ['COMPLETED', tx('सम्पन्न', 'Completed')],
                             ]
                           : [
-                              ['CONFIRMED', 'निश्चित / Confirmed'],
-                              ['CANCELLED', 'रद्द / Cancelled'],
+                              ['CONFIRMED', tx('निश्चित', 'Confirmed')],
+                              ['CANCELLED', tx('रद्द', 'Cancelled')],
                             ]
                         ).map(([value, label]) => (
                           <option key={value} value={value}>
@@ -474,16 +476,16 @@ export function ContentEditor({
                     </label>
                   )}
                   <div className="form-pair">
-                    {field('startDate', 'सुरु मिति / Start (नेपाल समय)', 'datetime-local')}
+                    {field('startDate', tx('सुरु मिति (नेपाल समय)', 'Start (Nepal time)'), 'datetime-local')}
                     {kind !== 'GALLERY' &&
-                      field('endDate', 'समाप्ति / End (नेपाल समय)', 'datetime-local')}
+                      field('endDate', tx('समाप्ति (नेपाल समय)', 'End (Nepal time)'), 'datetime-local')}
                   </div>
                 </>
               )}
               {kind === 'PAGE' && (
                 <>
                   <label>
-                    पृष्ठ / Page
+                    {tx('पृष्ठ', 'Page')}
                     <select
                       value={data.pageKey}
                       onChange={(e) => change('pageKey', e.target.value)}
@@ -496,7 +498,7 @@ export function ContentEditor({
                     </select>
                   </label>
                   <div>
-                    <h3 style={{ fontSize: 14, marginBottom: 16 }}>जीवनयात्रा / Timeline</h3>
+                    <h3 style={{ fontSize: 14, marginBottom: 16 }}>{tx('जीवनयात्रा', 'Timeline')}</h3>
                     {data.timeline.map((t, i) => (
                       <div
                         key={i}
@@ -515,11 +517,11 @@ export function ContentEditor({
                           <label key={key}>
                             {
                               {
-                                year: 'Year / वर्ष',
-                                titleNe: 'नेपाली शीर्षक',
-                                titleEn: 'English title',
-                                descriptionNe: 'नेपाली विवरण',
-                                descriptionEn: 'English description',
+                                year: tx('वर्ष', 'Year'),
+                                titleNe: tx('नेपाली शीर्षक', 'Nepali title'),
+                                titleEn: tx('अङ्ग्रेजी शीर्षक', 'English title'),
+                                descriptionNe: tx('नेपाली विवरण', 'Nepali description'),
+                                descriptionEn: tx('अङ्ग्रेजी विवरण', 'English description'),
                               }[key]
                             }
                             <input
@@ -548,7 +550,7 @@ export function ContentEditor({
                               )
                             }
                           />
-                          प्रमाणित विवरण / Verified
+                          {tx('प्रमाणित विवरण', 'Verified')}
                         </label>
                         <button
                           className="text-button"
@@ -579,7 +581,7 @@ export function ContentEditor({
                         ])
                       }
                     >
-                      + जीवनयात्रा थप्नुहोस्
+                      {tx('+ जीवनयात्रा थप्नुहोस्', '+ Add timeline entry')}
                     </button>
                   </div>
                 </>
@@ -588,7 +590,7 @@ export function ContentEditor({
                 <>
                   {field('videoUrl', 'Video embed URL (youtube-nocookie.com)')}
                   <label>
-                    एल्बमका तस्बिरहरू / Album photos
+                    {tx('एल्बमका तस्बिरहरू', 'Album photos')}
                     <select
                       multiple
                       size={Math.min(8, Math.max(3, media.length))}
@@ -611,7 +613,7 @@ export function ContentEditor({
               )}
               {['INITIATIVE', 'EVENT'].includes(kind) && (
                 <label>
-                  सम्बन्धित सामग्री / Related publications
+                  {tx('सम्बन्धित सामग्री', 'Related publications')}
                   <select
                     multiple
                     size={4}
@@ -638,7 +640,7 @@ export function ContentEditor({
           {id && (
             <section className="admin-panel">
               <div className="panel-head">
-                <h2>संस्करण इतिहास / Revisions</h2>
+                <h2>{tx('संस्करण इतिहास', 'Revisions')}</h2>
               </div>
               <div className="revision-list">
                 {revisions
@@ -685,10 +687,10 @@ export function ContentEditor({
                             generation.current++;
                             setDirty(true);
                             setEditorKey(`restore-${r.id}`);
-                            setMessage('पुरानो संस्करण मस्यौदामा राखियो');
+                            setMessage(tx('पुरानो संस्करण मस्यौदामा राखियो', 'Older version restored as draft'));
                           }}
                         >
-                          मस्यौदामा पुनर्स्थापना
+                          {tx('मस्यौदामा पुनर्स्थापना', 'Restore as draft')}
                         </button>
                       </div>
                     </details>
@@ -705,7 +707,7 @@ export function ContentEditor({
         <aside className="editor-side">
           <section className="admin-panel">
             <div className="panel-head">
-              <h2>प्रकाशन / Publishing</h2>
+              <h2>{tx('प्रकाशन', 'Publishing')}</h2>
               <State state={state} />
             </div>
             <div className="panel-body">
@@ -719,7 +721,7 @@ export function ContentEditor({
                     disabled={saving}
                     onClick={() => void transition('submit')}
                   >
-                    समीक्षाका लागि पठाउनुहोस्
+                    {tx('समीक्षाका लागि पठाउनुहोस्', 'Submit for review')}
                     <ArrowUpRight size={14} />
                   </button>
                   <button
@@ -727,7 +729,7 @@ export function ContentEditor({
                     disabled={saving}
                     onClick={() => void transition('verify')}
                   >
-                    प्रमाणीकरण आवश्यक
+                    {tx('प्रमाणीकरण आवश्यक', 'Needs verification')}
                   </button>
                 </>
               ) : null}
@@ -739,14 +741,14 @@ export function ContentEditor({
                     onClick={() => void transition('approve')}
                   >
                     <Check size={14} />
-                    स्वीकृति दिनुहोस्
+                    {tx('स्वीकृति दिनुहोस्', 'Approve')}
                   </button>
                   <button
                     className="btn btn-secondary"
                     disabled={saving}
                     onClick={() => void transition('reject')}
                   >
-                    प्रमाणीकरणमा फर्काउनुहोस्
+                    {tx('प्रमाणीकरणमा फर्काउनुहोस्', 'Send back for verification')}
                   </button>
                 </>
               )}
@@ -757,11 +759,11 @@ export function ContentEditor({
                     disabled={saving}
                     onClick={() => void transition('publish')}
                   >
-                    वेबसाइटमा प्रकाशित गर्नुहोस्
+                    {tx('वेबसाइटमा प्रकाशित गर्नुहोस्', 'Publish to website')}
                     <ArrowUpRight size={14} />
                   </button>
                   <label>
-                    प्रकाशन समय / Schedule (नेपाल समय)
+                    {tx('प्रकाशन समय', 'Schedule (Nepal time)')}
                     <input
                       type="datetime-local"
                       value={schedule}
@@ -773,7 +775,7 @@ export function ContentEditor({
                     disabled={saving || !schedule}
                     onClick={() => void transition('schedule')}
                   >
-                    समय निर्धारित गर्नुहोस्
+                    {tx('समय निर्धारित गर्नुहोस्', 'Schedule')}
                   </button>
                 </>
               )}
@@ -784,14 +786,14 @@ export function ContentEditor({
                     disabled={saving}
                     onClick={() => void transition('unpublish')}
                   >
-                    प्रकाशन हटाउनुहोस्
+                    {tx('प्रकाशन हटाउनुहोस्', 'Unpublish')}
                   </button>
                   <button
                     className="text-button"
                     disabled={saving}
                     onClick={() => void transition('archive')}
                   >
-                    अभिलेखमा राख्नुहोस्
+                    {tx('अभिलेखमा राख्नुहोस्', 'Archive')}
                   </button>
                 </>
               )}
@@ -801,7 +803,7 @@ export function ContentEditor({
                   onClick={() => void transition('restore')}
                   disabled={saving}
                 >
-                  मस्यौदामा फर्काउनुहोस्
+                  {tx('मस्यौदामा फर्काउनुहोस्', 'Restore to draft')}
                 </button>
               )}
               {publish && id && (
@@ -834,7 +836,7 @@ export function ContentEditor({
                     }
                   }}
                 >
-                  सामग्री हटाउनुहोस् / Delete entry
+                  {tx('सामग्री हटाउनुहोस्', 'Delete entry')}
                 </button>
               )}
               {initial?.translations.find((t) => t.locale === locale)?.schedule && !message && (
@@ -850,11 +852,11 @@ export function ContentEditor({
           </section>
           <section className="admin-panel">
             <div className="panel-head">
-              <h2>सम्पादकीय जाँच / Review</h2>
+              <h2>{tx('सम्पादकीय जाँच', 'Editorial review')}</h2>
             </div>
             <div className="panel-body">
               <label>
-                निजी प्रमाण र सन्दर्भ / Private references
+                {tx('निजी प्रमाण र सन्दर्भ', 'Private references')}
                 <textarea
                   value={data.references}
                   onChange={(e) => change('references', e.target.value)}
@@ -865,9 +867,9 @@ export function ContentEditor({
               <p style={{ fontSize: 10 }}>References are visible only to the editorial team.</p>
               {(
                 [
-                  { key: 'factsChecked', label: 'तथ्य र स्रोत जाँच गरिएको छ।' },
-                  { key: 'rightsChecked', label: 'तस्बिर र प्रकाशन अनुमति छ।' },
-                  { key: 'languageChecked', label: 'यस भाषाको सामग्री समीक्षा भयो।' },
+                  { key: 'factsChecked', label: tx('तथ्य र स्रोत जाँच गरिएको छ।', 'Facts and sources are checked.') },
+                  { key: 'rightsChecked', label: tx('तस्बिर र प्रकाशन अनुमति छ।', 'Photo and publication rights are cleared.') },
+                  { key: 'languageChecked', label: tx('यस भाषाको सामग्री समीक्षा भयो।', 'Language in this translation is reviewed.') },
                 ] as const
               ).map((c) => (
                 <label className="check-label" key={c.key}>
@@ -883,16 +885,16 @@ export function ContentEditor({
           </section>
           <section className="admin-panel">
             <div className="panel-head">
-              <h2>वर्ग र प्रमुख तस्बिर</h2>
+              <h2>{tx('वर्ग र प्रमुख तस्बिर', 'Category & cover image')}</h2>
             </div>
             <div className="panel-body">
               <label>
-                वर्ग / Category
+                {tx('वर्ग', 'Category')}
                 <select
                   value={data.categoryId || ''}
                   onChange={(e) => change('categoryId', e.target.value || null)}
                 >
-                  <option value="">वर्ग छान्नुहोस्</option>
+                  <option value="">{tx('वर्ग छान्नुहोस्', 'Choose a category')}</option>
                   {categories.map((c) => (
                     <option value={c.id} key={c.id}>
                       {c.nameNe} / {c.nameEn}
@@ -910,12 +912,12 @@ export function ContentEditor({
                 />
               )}
               <label>
-                प्रमुख तस्बिर / Cover
+                {tx('प्रमुख तस्बिर', 'Cover image')}
                 <select
                   value={data.coverId || ''}
                   onChange={(e) => change('coverId', e.target.value || null)}
                 >
-                  <option value="">तस्बिर नराख्ने</option>
+                  <option value="">{tx('तस्बिर नराख्ने', 'No image')}</option>
                   {media.map((m) => (
                     <option key={m.id} value={m.id}>
                       {m.filename}
@@ -924,7 +926,7 @@ export function ContentEditor({
                 </select>
               </label>
               <Link className="text-button" target="_blank" href="/admin/media">
-                मिडिया लाइब्रेरी खोल्नुहोस्
+                {tx('मिडिया लाइब्रेरी खोल्नुहोस्', 'Open media library')}
                 <ArrowUpRight size={13} />
               </Link>
             </div>
