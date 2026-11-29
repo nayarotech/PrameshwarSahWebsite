@@ -54,14 +54,19 @@ openssl rand -hex 32   # use for CRON_SECRET
 Create `~/prameshwar-app/.env` (File Manager → New File, or `nano`):
 
 ```ini
-DATABASE_URL=postgresql://DBUSER:DBPASS@localhost:5432/DBNAME?schema=public
+DATABASE_URL=postgresql://DBUSER:DBPASS@127.0.0.1:5432/DBNAME?schema=public
 SITE_URL=https://DOMAIN
 SITE_TIMEZONE=Asia/Kathmandu
 STORAGE_DRIVER=disk
 MEDIA_DIR=/home/CPUSER/prameshwar-media
 RATE_LIMIT_SECRET=<first secret>
 CRON_SECRET=<second secret>
+TOKIO_WORKER_THREADS=2
 ```
+
+- Use `127.0.0.1`, not `localhost`, in `DATABASE_URL`.
+- Some servers put home folders under `/home1` or `/home2`. Run `echo ~` and use that path in `MEDIA_DIR`.
+- `TOKIO_WORKER_THREADS=2` is required on shared hosting. Without it, Prisma tries to start one thread per server core (often 80+), the host blocks it, and Prisma crashes with "timer has gone away".
 
 If the database password contains symbols such as `@ : / ? #`, URL-encode them (for example `@` → `%40`). `SITE_URL` must match the address visitors use exactly (with or without `www`).
 
@@ -70,13 +75,14 @@ If the database password contains symbols such as `@ : / ? #`, URL-encode them (
 Paste the virtual-environment command from step 3, then:
 
 ```sh
+export TOKIO_WORKER_THREADS=2
 npm ci
 npx prisma migrate deploy
 npm run db:seed
-npm run build
+npm run build:cpanel
 ```
 
-If `npm run build` stops with "Killed" or a memory error, ask your host to raise the memory limit for the account (about 2 GB is needed during the build only).
+`build:cpanel` uses Webpack and a single build worker. Shared servers often have a system library (glibc) too old for Turbopack, and they limit how many processes can start at once (`spawn … EAGAIN`). Warnings about `@next/swc-linux-x64-gnu` / `GLIBC_2.29` are expected there and harmless. If the build stops with "Killed" or a memory error, run `NODE_OPTIONS=--max-old-space-size=1536 npm run build:cpanel`.
 
 ## 6. Bring over the content from your computer
 
@@ -117,10 +123,11 @@ rm -rf ~/site-data-<date>*
 
 ```sh
 <virtual-environment command>
+export TOKIO_WORKER_THREADS=2
 git pull
 npm ci
 npx prisma migrate deploy
-npm run build
+npm run build:cpanel
 ```
 
 Then **Restart** the app in Setup Node.js App. Content edited in the live admin stays in the live database. Don't run `data:import` again unless you mean to overwrite it.

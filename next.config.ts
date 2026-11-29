@@ -2,6 +2,11 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   serverExternalPackages: ['@prisma/client', 'bcryptjs', 'sharp'],
   poweredByHeader: false,
+  // Shared hosting (cPanel/CloudLinux) limits how many processes may start at once.
+  // NEXT_BUILD_CPUS=1 keeps the build to a single worker there.
+  ...(process.env.NEXT_BUILD_CPUS
+    ? { experimental: { cpus: Number(process.env.NEXT_BUILD_CPUS), workerThreads: false } }
+    : {}),
   async headers() {
     return [
       {
