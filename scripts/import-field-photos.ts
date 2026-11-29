@@ -111,7 +111,7 @@ async function importPhotos() {
       altEn: source.en,
       captionNe: source.captionNe,
       captionEn: source.captionEn,
-      credit: 'Client-provided photograph',
+      credit: '',
       approvedPublic: true,
     };
     byFile[source.file] = await db.media.upsert({

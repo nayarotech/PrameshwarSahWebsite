@@ -67,7 +67,7 @@ try {
         height: result.info.height,
         altNe: source.ne,
         altEn: source.en,
-        credit: 'Client-provided photograph',
+        credit: '',
         approvedPublic: true,
       },
       update: {},

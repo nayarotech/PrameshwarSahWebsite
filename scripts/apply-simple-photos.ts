@@ -50,7 +50,7 @@ async function importPhoto(p: { file: string; ne: string; en: string }) {
   const details = {
     altNe: p.ne,
     altEn: p.en,
-    credit: 'Client-provided photograph',
+    credit: '',
     approvedPublic: true,
   };
   return db.media.upsert({
