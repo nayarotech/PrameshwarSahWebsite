@@ -5,13 +5,25 @@ import {
   DeleteObjectCommand,
 } from '@aws-sdk/client-s3';
 import { mkdir, readFile, writeFile, unlink } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { isAbsolute, resolve } from 'node:path';
 import { HttpError } from './security';
+// Drivers: "s3" (private bucket), "disk" (a private folder on the server, e.g. a cPanel home
+// directory outside public_html) and "local" (development only, .local/media).
 function driver() {
   if (process.env.STORAGE_DRIVER === 's3') return 's3';
+  if (process.env.STORAGE_DRIVER === 'disk') return 'disk';
   if (process.env.NODE_ENV === 'production')
     throw new HttpError(503, 'Durable object storage is not configured.');
   return 'local';
+}
+function mediaDir() {
+  if (driver() === 'disk') {
+    const dir = process.env.MEDIA_DIR || '';
+    if (!isAbsolute(dir))
+      throw new HttpError(503, 'MEDIA_DIR must be an absolute path when STORAGE_DRIVER=disk.');
+    return dir;
+  }
+  return resolve('.local/media');
 }
 function s3() {
   if (!process.env.S3_BUCKET || !process.env.S3_ACCESS_KEY_ID || !process.env.S3_SECRET_ACCESS_KEY)
@@ -28,7 +40,7 @@ function s3() {
 }
 function local(key: string) {
   if (!/^[a-f0-9-]+\.webp$/.test(key)) throw new HttpError(400, 'Invalid media key.');
-  return resolve('.local/media', key);
+  return resolve(mediaDir(), key);
 }
 export async function putObject(key: string, data: Buffer) {
   if (driver() === 's3')
@@ -41,7 +53,7 @@ export async function putObject(key: string, data: Buffer) {
       }),
     );
   else {
-    await mkdir(resolve('.local/media'), { recursive: true });
+    await mkdir(mediaDir(), { recursive: true, mode: 0o750 });
     await writeFile(local(key), data);
   }
 }

@@ -14,7 +14,12 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const used = await db.contentTranslation.count({
     where: { publishedSnapshot: { contains: id }, entry: { deletedAt: null } },
   });
-  const isPublic = media.approvedPublic && (used > 0 || settings?.published.includes(id));
+  // Images on published page-builder pages are public too.
+  const onPage = media.approvedPublic
+    ? await db.pageLayout.count({ where: { published: { contains: id } } })
+    : 0;
+  const isPublic =
+    media.approvedPublic && (used > 0 || onPage > 0 || settings?.published.includes(id));
   if (!isPublic && !(await currentUser())) return new Response('Not found', { status: 404 });
   try {
     const width = Number(new URL(request.url).searchParams.get('w') || 0);
